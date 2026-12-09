@@ -5,8 +5,8 @@
     "eyebrow": "Web design & product studio",
     "headlineLead": "Work you can open.",
     "headlineAccent": "Built for the people you serve.",
-    "lede": "KHM Top Consulting designs websites, web apps, and mobile products for schools, nonprofits, and businesses. Open a live client build, or try a concept from the reel.",
-    "location": "Los Angeles · Remote",
+    "lede": "KHM Top Consulting designs websites, web apps, and mobile products for schools, nonprofits, and businesses. Open a live client build, or try a concept from the reel. Reed check.",
+    "location": "Los Angeles \u00b7 Remote",
     "email": "hello@topconsulting.example",
     "emailIsPlaceholder": true,
     "accent": "#c2410c",
@@ -17,14 +17,32 @@
     "footer": "KHM Top Consulting. Live client builds open the real site. Concept frames use fictional names and sample data."
   },
   "nav": [
-    { "href": "#reel", "label": "Reel" },
-    { "href": "#services", "label": "Services" },
-    { "href": "#contact", "label": "Contact" }
+    {
+      "href": "#reel",
+      "label": "Reel"
+    },
+    {
+      "href": "#services",
+      "label": "Services"
+    },
+    {
+      "href": "#contact",
+      "label": "Contact"
+    }
   ],
   "stats": [
-    { "id": "reel", "label": "in the reel" },
-    { "id": "live", "label": "live builds" },
-    { "id": "concepts", "label": "concepts" }
+    {
+      "id": "reel",
+      "label": "in the reel"
+    },
+    {
+      "id": "live",
+      "label": "live builds"
+    },
+    {
+      "id": "concepts",
+      "label": "concepts"
+    }
   ],
   "sections": {
     "gridEyebrow": "All work",
@@ -37,7 +55,7 @@
   },
   "featured": {
     "name": "Clover Avenue Booster",
-    "note": "A bilingual family hub for a school booster club — giving, events, volunteers, and the shop."
+    "note": "A bilingual family hub for a school booster club \u2014 giving, events, volunteers, and the shop."
   },
   "services": [
     {
@@ -148,7 +166,7 @@
       "frame": "browser",
       "category": "churches",
       "categoryLabel": "Churches & nonprofits",
-      "summary": "Livestream, plan a visit, sermons, groups, giving, and prayer — with Spanish.",
+      "summary": "Livestream, plan a visit, sermons, groups, giving, and prayer \u2014 with Spanish.",
       "details": "Service times and the livestream, Plan a Visit, sermons, events, groups, kids and youth, giving, and prayer requests, with Spanish and a staff admin.",
       "url": "toodooacademy.github.io",
       "liveUrl": "https://toodooacademy.github.io/app-trailers/church-demo/",
@@ -163,7 +181,7 @@
     },
     {
       "id": "chua-phat-to",
-      "name": "Chùa Phật Tổ",
+      "name": "Ch\u00f9a Ph\u1eadt T\u1ed5",
       "platform": "web",
       "frame": "browser",
       "category": "churches",
@@ -228,8 +246,8 @@
       "frame": "browser",
       "category": "education",
       "categoryLabel": "Education apps",
-      "summary": "Pick an instrument and join class with a teacher’s code.",
-      "details": "Choose piano, Orff, xylophone, guitar, ukulele, bass, violin, recorder, or drums, then join with a teacher’s class code.",
+      "summary": "Pick an instrument and join class with a teacher\u2019s code.",
+      "details": "Choose piano, Orff, xylophone, guitar, ukulele, bass, violin, recorder, or drums, then join with a teacher\u2019s class code.",
       "url": "toodoo-music.pages.dev",
       "liveUrl": "https://toodoo-music.pages.dev/",
       "accent": "#6d28d9",
