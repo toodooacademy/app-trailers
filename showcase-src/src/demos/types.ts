@@ -50,6 +50,8 @@ export type DemoDef = {
   category: Category;
   categoryLabel: string;
   featured?: boolean;
+  /** When true, this demo is one of the scrolling hero samples. */
+  heroFeatured?: boolean;
   /** Longer client-facing copy, shown on the embed and the fallback. */
   details?: string;
   /** Real site. Present only for live client builds. */

@@ -239,6 +239,7 @@ export const demos: DemoDef[] = [...site.demos]
       liveUrl: entry.liveUrl,
       views: entry.views,
       featured: entry.featured,
+      heroFeatured: Boolean(entry.heroFeatured),
       note: entry.note,
       accent: entry.accent,
       design,

@@ -14,10 +14,10 @@ export default function App() {
   return (
     <div className="min-h-screen">
       <a
-        href="#reel"
+        href="#work"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-white"
       >
-        Skip to reel
+        Skip to work
       </a>
       <motion.header
         initial={reduce ? false : { opacity: 0, y: -12 }}
@@ -25,7 +25,7 @@ export default function App() {
         transition={{ duration: 0.45 }}
         className="sticky top-0 z-40 border-b border-[#e7dfd4] bg-[#f7f3ec]/90 backdrop-blur-xl"
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <a href="#top" className="flex items-center gap-2.5 text-[#1c1612]">
             <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--accent)] text-sm font-bold text-white">
               {studio.mark}
@@ -48,7 +48,7 @@ export default function App() {
         </div>
       </motion.header>
 
-      <main id="top" className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+      <main id="top" className="mx-auto max-w-[1200px] px-4 pb-20 sm:px-6">
         <Showcase />
 
         <section id="services" className="scroll-mt-24 pt-16">
@@ -86,7 +86,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-[#e7dfd4]">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-[#5c534c] sm:px-6">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-[#5c534c] sm:px-6">
           <p>
             {studio.name}
             <span className="mx-2 text-[#e7dfd4]">/</span>

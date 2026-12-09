@@ -101,20 +101,6 @@ body.modal-open {
   animation: spin-slow 8s linear infinite;
 }
 
-@keyframes reel-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.reel-progress {
-  transform-origin: left center;
-  animation: reel-progress 4.8s linear forwards;
-}
-
 @keyframes courier {
   from {
     offset-distance: 0%;
@@ -138,7 +124,6 @@ body.modal-open {
   .animate-ken,
   .animate-floaty,
   .animate-spin-slow,
-  .reel-progress,
   .courier-ride {
     animation: none !important;
   }

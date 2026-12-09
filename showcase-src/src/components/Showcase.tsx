@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { siteContent, studio } from "../config/studio";
 import { categoryFilters } from "../demos/categories";
@@ -6,11 +6,19 @@ import { demos } from "../demos/registry";
 import type { Category, DemoDef } from "../demos/types";
 import { cx } from "../lib/cx";
 import { DemoViewport } from "./DemoViewport";
+import { HeroScrollPreview } from "./HeroScroll";
 
 const spring = { type: "spring" as const, stiffness: 280, damping: 32, mass: 0.85 };
 
 type Filter = "all" | Category;
 type Origin = "stage" | "strip";
+
+function heroSamples(list: DemoDef[]) {
+  const flagged = list.filter((demo) => demo.heroFeatured);
+  if (flagged.length) return flagged;
+  const count = Math.max(1, Number(siteContent.heroCount) || 5);
+  return list.slice(0, count);
+}
 
 function isTyping(target: EventTarget | null) {
   if (!(target instanceof HTMLElement)) return false;
@@ -21,8 +29,7 @@ function isTyping(target: EventTarget | null) {
 export function Showcase() {
   const reduce = useReducedMotion();
   const [filter, setFilter] = useState<Filter>("all");
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [heroIndex, setHeroIndex] = useState(0);
   const [hoverPaused, setHoverPaused] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const [anchor, setAnchor] = useState<{ id: string; origin: Origin } | null>(null);
@@ -34,17 +41,18 @@ export function Showcase() {
     if (filter === "all") return demos;
     return demos.filter((d) => d.category === filter);
   }, [filter]);
+  const heroItems = useMemo(() => heroSamples(demos), []);
+  const heroAt = heroItems.length ? heroIndex % heroItems.length : 0;
+  const active = heroItems[heroAt];
 
   useEffect(() => {
-    setIndex(0);
     setOpenId(null);
     setAnchor(null);
   }, [filter]);
 
-  const active = items[index] ?? items[0];
-  const highlightId = openId ?? active?.id;
   const current = demos.find((d) => d.id === openId) ?? null;
-  const held = paused || hoverPaused || !!openId || !!reduce;
+  const held = hoverPaused || !!openId || !!reduce;
+  const advanceHero = useCallback(() => setHeroIndex((i) => i + 1), []);
 
   useEffect(() => {
     document.body.classList.toggle("modal-open", !!openId);
@@ -104,8 +112,6 @@ export function Showcase() {
 
   const openDemo = (id: string, origin: Origin) => {
     if (origin === "stage") skipEnter.current = false;
-    const i = items.findIndex((d) => d.id === id);
-    if (i >= 0) setIndex(i);
     setAnchor({ id, origin });
     setOpenId(id);
   };
@@ -116,30 +122,11 @@ export function Showcase() {
     setAnchor(null);
   };
 
-  const stepIndex = (dir: number) => {
-    setIndex((i) => (i + dir + items.length) % items.length);
-  };
-
   if (skipEnter.current && !openId) skipEnter.current = false;
 
   return (
-    <section
-      id="reel"
-      aria-roledescription="carousel"
-      aria-label="Prototype reel"
-      className="scroll-mt-20"
-      onKeyDown={(e) => {
-        if (openId || isTyping(e.target)) return;
-        if (e.key === "ArrowRight") {
-          e.preventDefault();
-          stepIndex(1);
-        } else if (e.key === "ArrowLeft") {
-          e.preventDefault();
-          stepIndex(-1);
-        }
-      }}
-    >
-      <div className="grid items-center gap-8 pb-6 pt-8 lg:min-h-[calc(100vh-4.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:py-6">
+    <section aria-label="Work" className="scroll-mt-20">
+      <div className="grid items-center gap-6 pb-10 pt-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)] lg:gap-10 lg:pt-16">
         <HeroCopy active={active} reduce={!!reduce} clientCount={demos.filter((d) => d.kind === "client").length} conceptCount={demos.filter((d) => d.kind === "concept").length} />
         <div
           className="relative"
@@ -151,22 +138,25 @@ export function Showcase() {
           }}
         >
           <HeroFan
-            items={items}
-            index={index % Math.max(items.length, 1)}
+            items={heroItems}
+            index={heroAt}
+            paused={held}
             reduce={!!reduce}
             openId={openId}
             anchor={anchor}
             onOpen={(id) => openDemo(id, "stage")}
+            onAdvance={advanceHero}
+            run={heroIndex}
           />
         </div>
       </div>
 
-      <div id="all-work" className="mb-5 flex scroll-mt-24 flex-wrap items-end justify-between gap-4">
+      <div id="work" className="mb-3 flex scroll-mt-24 flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9a3412]">{siteContent.sections.gridEyebrow}</p>
-          <h2 className="mt-1 font-serif text-3xl tracking-tight text-[#1c1612]">{siteContent.sections.gridTitle}</h2>
+          <h2 className="mt-1 font-serif text-2xl tracking-tight text-[#1c1612]">{siteContent.sections.gridTitle}</h2>
         </div>
-        <div role="radiogroup" aria-label="Filter the reel" className="flex max-w-xl flex-wrap gap-1.5">
+        <div role="radiogroup" aria-label="Filter the work" className="flex max-w-xl flex-wrap gap-1.5">
           {categoryFilters.map((item) => {
             const count = item.id === "all" ? demos.length : demos.filter((d) => d.category === item.id).length;
             return (
@@ -189,49 +179,9 @@ export function Showcase() {
         </div>
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-1.5">
-          <IconButton label="Previous demo" onClick={() => stepIndex(-1)}>
-            <Chevron dir="left" />
-          </IconButton>
-          <button
-            type="button"
-            aria-pressed={paused}
-            aria-label={paused ? "Play reel" : "Pause reel"}
-            onClick={() => setPaused((p) => !p)}
-            className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#1c1612] shadow-sm ring-1 ring-[#e7dfd4] hover:bg-[#f3efe8]"
-          >
-            {paused ? <PlayIcon /> : <PauseIcon />}
-          </button>
-          <IconButton label="Next demo" onClick={() => stepIndex(1)}>
-            <Chevron dir="right" />
-          </IconButton>
-        </div>
-        <div className="relative h-1 min-w-[120px] flex-1 overflow-hidden rounded-full bg-[#e7dfd4]" aria-hidden>
-          {!reduce && (
-            <div
-              key={`${filter}-${index}`}
-              className="reel-progress h-full w-full bg-[var(--accent)]"
-              style={{ animationPlayState: held ? "paused" : "running" }}
-              onAnimationEnd={(e) => {
-                if (e.target !== e.currentTarget || held) return;
-                stepIndex(1);
-              }}
-            />
-          )}
-          {reduce && <div className="h-full w-1/3 bg-[var(--accent)]" />}
-        </div>
-        <p className="text-sm tabular-nums text-[#5c534c]">
-          {items.length ? (index % items.length) + 1 : 0}
-          <span className="text-[#8a8178]"> / {items.length}</span>
-          {hoverPaused && !paused && !openId ? <span className="ml-2 text-[#9a3412]">Paused</span> : null}
-        </p>
-      </div>
-
-      <ul className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {items.map((demo) => {
           const handoff = anchor?.origin === "strip" && anchor.id === demo.id && !!openId;
-          const on = highlightId === demo.id;
           return (
             <li key={demo.id} data-demo={demo.id} className="min-w-0">
               {handoff ? (
@@ -242,7 +192,6 @@ export function Showcase() {
                   role="button"
                   tabIndex={0}
                   aria-label={`Open ${demo.name}: ${demo.summary}`}
-                  aria-current={on ? "true" : undefined}
                   onClick={() => openDemo(demo.id, "strip")}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
@@ -250,10 +199,7 @@ export function Showcase() {
                       openDemo(demo.id, "strip");
                     }
                   }}
-                  className={cx(
-                    "aspect-video w-full cursor-pointer overflow-hidden bg-white shadow-sm ring-1 ring-[#e7dfd4]",
-                    on && "ring-2 ring-[var(--accent)]",
-                  )}
+                  className="aspect-video w-full cursor-pointer overflow-hidden bg-white shadow-sm ring-1 ring-[#e7dfd4]"
                   style={{ borderRadius: 18 }}
                   transition={spring}
                 >
@@ -263,10 +209,7 @@ export function Showcase() {
               <button
                 type="button"
                 onClick={() => openDemo(demo.id, "strip")}
-                className={cx(
-                  "mt-1.5 flex w-full min-w-0 items-center text-left text-xs",
-                  on ? "font-semibold text-[#1c1612]" : "text-[#5c534c]",
-                )}
+                className="mt-1.5 flex w-full min-w-0 items-center text-left text-xs text-[#5c534c]"
               >
                 <span className="mr-1.5 shrink-0 rounded-full bg-[#f8ebe3] px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-[#9a3412]">
                   {demo.platform}
@@ -309,6 +252,7 @@ export function Showcase() {
                     setOpenId((id) => {
                       if (!id) return id;
                       const i = items.findIndex((d) => d.id === id);
+                      if (i < 0) return id;
                       return items[(i - 1 + items.length) % items.length]!.id;
                     })
                   }
@@ -329,6 +273,7 @@ export function Showcase() {
                     setOpenId((id) => {
                       if (!id) return id;
                       const i = items.findIndex((d) => d.id === id);
+                      if (i < 0) return id;
                       return items[(i + 1) % items.length]!.id;
                     })
                   }
@@ -387,8 +332,8 @@ function HeroCopy({
   clientCount: number;
   conceptCount: number;
 }) {
-  const lead = studio.headlineLead.replace(/\.$/, "").split(" ");
-  const accent = studio.headlineAccent.replace(/\.$/, "").split(" ");
+  const lead = studio.headlineLead.trim().split(/\s+/);
+  const accent = studio.headlineAccent.replace(/\.$/, "").trim().split(/\s+/);
   return (
     <div>
       <motion.p
@@ -398,7 +343,7 @@ function HeroCopy({
       >
         {studio.eyebrow}
       </motion.p>
-      <h1 className="mt-3 max-w-xl font-serif text-[clamp(2.6rem,4.6vw,4.4rem)] leading-[0.92] tracking-[-0.03em] text-[#1c1612]">
+      <h1 className="mt-2 max-w-xl font-serif text-[clamp(2.15rem,3.15vw,3.35rem)] leading-[0.96] tracking-[-0.03em] text-[#1c1612]">
         <span className="block">
           {lead.map((word, i) => (
             <motion.span
@@ -434,28 +379,28 @@ function HeroCopy({
           animate={{ opacity: 1, y: 0 }}
           exit={reduce ? undefined : { opacity: 0, y: -10 }}
           transition={{ duration: reduce ? 0 : 0.35 }}
-          className="mt-5"
+          className="mt-3"
         >
           <p className="text-sm font-semibold text-[#9a3412]">
             {siteContent.sections.featuredPrefix}: {active?.name ?? studio.featured.name}
           </p>
-          <p className="mt-1 max-w-md font-serif text-2xl leading-snug text-[#1c1612]">{active?.summary ?? studio.featured.note}</p>
+          <p className="mt-1 max-w-md font-serif text-lg leading-snug text-[#1c1612]">{active?.summary ?? studio.featured.note}</p>
         </motion.div>
       </AnimatePresence>
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: reduce ? 0 : 0.45 }}
-        className="mt-6 flex flex-wrap gap-3"
+        className="mt-4 flex flex-wrap gap-2"
       >
-        <a href="#all-work" className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110">
+        <a href="#work" className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110">
           {studio.ctaLabel}
         </a>
         <a href="#services" className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#1c1612] shadow-sm ring-1 ring-[#e7dfd4]">
           {siteContent.sections.secondaryCta}
         </a>
       </motion.div>
-      <dl className="mt-6 grid max-w-md grid-cols-3 gap-2">
+      <dl className="mt-4 flex flex-wrap gap-2">
         <Stat n={demos.length} label={siteContent.stats.find((s) => s.id === "reel")?.label ?? "in the reel"} reduce={reduce} />
         <Stat n={clientCount} label={siteContent.stats.find((s) => s.id === "live")?.label ?? "live builds"} reduce={reduce} />
         <Stat n={conceptCount} label={siteContent.stats.find((s) => s.id === "concepts")?.label ?? "concepts"} reduce={reduce} />
@@ -467,8 +412,8 @@ function HeroCopy({
 function Stat({ n, label, reduce }: { n: number; label: string; reduce: boolean }) {
   const shown = useCountUp(n, reduce);
   return (
-    <div className="rounded-2xl bg-white px-3 py-3 shadow-sm ring-1 ring-[#e7dfd4]">
-      <dt className="font-serif text-2xl text-[#1c1612]">{shown}</dt>
+    <div className="flex items-baseline gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-sm ring-1 ring-[#e7dfd4]">
+      <dt className="font-serif text-lg leading-none text-[#1c1612]">{shown}</dt>
       <dd className="text-xs text-[#5c534c]">{label}</dd>
     </div>
   );
@@ -497,22 +442,28 @@ function useCountUp(to: number, reduce: boolean) {
 function HeroFan({
   items,
   index,
+  paused,
   reduce,
   openId,
   anchor,
   onOpen,
+  onAdvance,
+  run,
 }: {
   items: DemoDef[];
   index: number;
+  paused: boolean;
   reduce: boolean;
   openId: string | null;
   anchor: { id: string; origin: Origin } | null;
   onOpen: (id: string) => void;
+  onAdvance: () => void;
+  run: number;
 }) {
   const n = items.length;
   const offsets = n <= 1 ? [0] : n === 2 ? [0, 1] : [-1, 0, 1];
   return (
-    <div className="relative mx-auto h-[340px] w-full max-w-[560px] sm:h-[460px]" aria-label="Cycling previews">
+    <div className="relative mx-auto h-[250px] w-full sm:h-[340px] lg:h-[430px]" aria-roledescription="carousel" aria-label="Featured previews">
       <AnimatePresence initial={false}>
         {offsets.map((offset) => {
           const demo = items[(index + offset + n) % n];
@@ -527,25 +478,27 @@ function HeroFan({
               layoutId={`stage-${demo.id}`}
               aria-label={`Open ${demo.name}: ${demo.summary}`}
               onClick={() => onOpen(demo.id)}
-              initial={reduce ? false : { opacity: 0, scale: 0.92 }}
+              initial={reduce ? false : { opacity: 0, scale: 0.94 }}
               animate={{
-                x: `${offset * 16}%`,
-                y: Math.abs(offset) * 26,
-                scale: front ? 1 : 0.84,
+                x: `${offset * 6}%`,
+                y: Math.abs(offset) * 16,
+                scale: front ? 1 : 0.9,
                 opacity: front ? 1 : 0.72,
-                rotate: reduce ? 0 : offset * -5,
+                rotate: reduce ? 0 : offset * -3,
                 zIndex: front ? 3 : 1,
               }}
-              exit={{ opacity: 0, scale: 0.9 }}
+              exit={{ opacity: 0, scale: 0.92 }}
               transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 240, damping: 28 }}
-              className="absolute left-[8%] top-0 w-[84%] cursor-pointer overflow-hidden bg-white text-left shadow-[0_18px_50px_rgba(60,40,20,0.16)] ring-1 ring-[#e7dfd4]"
+              className="absolute left-0 top-0 h-[90%] w-full cursor-pointer overflow-hidden bg-white text-left shadow-[0_18px_50px_rgba(60,40,20,0.16)] ring-1 ring-[#e7dfd4]"
               style={{ borderRadius: 22, zIndex: front ? 3 : 1 }}
             >
-              <div className="aspect-video w-full">
+              {front ? (
+                <HeroScrollPreview demo={demo} active paused={paused} reduce={reduce} run={run} onDone={onAdvance} />
+              ) : (
                 <DemoViewport demo={demo} interactive={false} />
-              </div>
+              )}
               {front && (
-                <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#1c1612] shadow-sm">
+                <span className="pointer-events-none absolute bottom-3 right-3 z-10 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#1c1612] shadow-sm">
                   Click to demo
                 </span>
               )}
@@ -592,19 +545,3 @@ function Chevron({ dir }: { dir: "left" | "right" }) {
   );
 }
 
-function PauseIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
-      <rect x="2.5" y="2" width="3" height="10" rx="1" fill="currentColor" />
-      <rect x="8.5" y="2" width="3" height="10" rx="1" fill="currentColor" />
-    </svg>
-  );
-}
-
-function PlayIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
-      <path d="M4 2.5v9l8-4.5-8-4.5z" fill="currentColor" />
-    </svg>
-  );
-}

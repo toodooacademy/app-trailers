@@ -206,6 +206,18 @@ export function AdminApp() {
                   <input value={item.label} onChange={(e) => setSite({ ...site, stats: site.stats.map((row, i) => i === index ? { ...row, label: e.target.value } : row) })} className="rounded-xl border border-[#e7dfd4] px-3 py-2 font-normal" />
                 </label>
               ))}
+              <label className="grid gap-1 text-sm font-semibold">
+                Hero sample count
+                <input
+                  type="number"
+                  min={1}
+                  max={8}
+                  value={site.heroCount}
+                  onChange={(e) => setSite({ ...site, heroCount: Math.max(1, Math.min(8, Number(e.target.value) || 1)) })}
+                  className="w-28 rounded-xl border border-[#e7dfd4] px-3 py-2 font-normal"
+                />
+              </label>
+              <p className="text-xs text-[#5c534c]">The hero scrolls this many demos from the top of the list, unless specific demos are marked for the hero stack.</p>
               <h2 className="mt-2 font-serif text-2xl">Featured fallback</h2>
               <label className="grid gap-1 text-sm font-semibold">Name
                 <input value={site.featured.name} onChange={(e) => setSite({ ...site, featured: { ...site.featured, name: e.target.value } })} className="rounded-xl border border-[#e7dfd4] px-3 py-2 font-normal" />
@@ -236,7 +248,7 @@ export function AdminApp() {
                   className="mb-2 w-full rounded-full bg-[#1c1612] py-2 text-sm text-white"
                   onClick={() => {
                     const id = `demo-${site.demos.length + 1}`;
-                    const row: Demo = { ...site.demos[0]!, id, name: "New demo", kind: "client", liveUrl: "https://", summary: "Describe it.", details: "Describe it.", visible: true, order: site.demos.length, featured: false, thumbnail: "" };
+                    const row: Demo = { ...site.demos[0]!, id, name: "New demo", kind: "client", liveUrl: "https://", summary: "Describe it.", details: "Describe it.", visible: true, order: site.demos.length, featured: false, heroFeatured: false, thumbnail: "" };
                     setSite({ ...site, demos: [...site.demos, row] });
                     setSelected(id);
                   }}
@@ -278,6 +290,7 @@ export function AdminApp() {
                     <button type="button" className="rounded-full bg-white px-3 py-1 text-sm ring-1 ring-[#e7dfd4]" onClick={() => move(demo.id, -1)}>Up</button>
                     <button type="button" className="rounded-full bg-white px-3 py-1 text-sm ring-1 ring-[#e7dfd4]" onClick={() => move(demo.id, 1)}>Down</button>
                     <button type="button" className="rounded-full bg-white px-3 py-1 text-sm ring-1 ring-[#e7dfd4]" onClick={() => patchDemo(demo.id, { visible: !demo.visible })}>{demo.visible ? "Hide" : "Show"}</button>
+                    <button type="button" className="rounded-full bg-white px-3 py-1 text-sm ring-1 ring-[#e7dfd4]" onClick={() => patchDemo(demo.id, { heroFeatured: !demo.heroFeatured })}>{demo.heroFeatured ? "In the hero" : "Add to hero"}</button>
                     <button
                       type="button"
                       className="rounded-full bg-white px-3 py-1 text-sm ring-1 ring-[#e7dfd4]"
@@ -325,7 +338,7 @@ export function AdminApp() {
           {tab === "categories" && (
             <div className="grid gap-3">
               <h1 className="font-serif text-3xl">Categories</h1>
-              <p className="text-sm text-[#5c534c]">These are the filter chips on the reel. The All chip is always shown.</p>
+              <p className="text-sm text-[#5c534c]">These are the filter chips above the grid. The All chip is always shown.</p>
               {site.categories.map((item, index) => (
                 <div key={index} className="grid gap-2 rounded-2xl bg-[#f7f3ec] p-3 sm:grid-cols-[1fr_1fr_auto]">
                   <input aria-label="Category id" value={item.id} onChange={(e) => setSite({ ...site, categories: site.categories.map((row, i) => i === index ? { ...row, id: e.target.value } : row) })} className="rounded-xl border border-[#e7dfd4] px-3 py-2" />
