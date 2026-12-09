@@ -3,28 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Watch the RFID demo · Casa de Empeño</title>
+  <meta name="robots" content="noindex">
+  <title>RFID demo · Casa de Empeño · Back soon</title>
   <link rel="stylesheet" href="../assets/demo.css">
+  <style>
+    .soon-wrap { min-height: calc(100vh - 72px); display: grid; place-items: center; padding: 32px 16px 56px; }
+    .soon-card {
+      width: min(560px, 100%);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(7, 24, 51, 0.08);
+    }
+    .soon-icon {
+      width: 72px; height: 72px; margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #fff1f2;
+      display: grid; place-items: center;
+    }
+    .soon-kicker {
+      margin: 0 0 10px;
+      font-size: 12px; font-weight: 800;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--red);
+    }
+    .soon-card h1 { margin: 0 0 12px; font-size: clamp(26px, 5vw, 34px); line-height: 1.15; color: var(--ink); }
+    .soon-card p.soon-text { margin: 0; font-size: 16px; line-height: 1.55; color: #475569; }
+  </style>
 </head>
-<body class="video-page">
+<body>
   <header class="top">
     <div class="top-inner">
       <div class="brand">
         <small>Casa de Empeño</small>
         <strong>RFID demo</strong>
       </div>
-      <a class="ghost" href="../">Live demo</a>
     </div>
   </header>
-  <main class="wrap">
-    <h1 style="margin:0 0 8px;color:#12315c">Watch a count, then try it</h1>
-    <p class="caption">About 45 seconds: a WINDOW BOX 5 simulation with a missing piece and a tag from the wrong case, the saved report, then linking and looking up JQ94.</p>
-    <div class="player">
-      <video controls playsinline preload="metadata" poster="">
-        <source src="rfid-demo-walkthrough.mp4" type="video/mp4">
-      </video>
-    </div>
-    <p><a class="try" href="../">Try the live demo</a></p>
+  <main class="soon-wrap">
+    <section class="soon-card" aria-labelledby="soon-title">
+      <div class="soon-icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e11d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+      </div>
+      <p class="soon-kicker">Temporarily unavailable</p>
+      <h1 id="soon-title">We&rsquo;re polishing this demo.<br>It&rsquo;ll be back soon.</h1>
+      <p class="soon-text">Thanks for your patience. Please check back a little later.</p>
+    </section>
   </main>
 </body>
 </html>
