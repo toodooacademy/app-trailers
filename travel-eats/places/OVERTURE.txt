@@ -1,0 +1,7 @@
+California food, drink, fuel, and rest-stop extract of Overture Maps places.
+Release 2026-11-18.0.
+© Overture Maps Foundation.
+Licensed under CDLA-Permissive-2.0: https://cdla.dev/permissive-2-0/
+The places theme contains no OpenStreetMap data and is not under the ODbL.
+Some constituent sources inside Overture places, including Foursquare records, are Apache-2.0.
+This extract drops closed and low-confidence rows, keeps food and rest-stop categories, and tiles the result. It is not the original dataset.
