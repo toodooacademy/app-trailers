@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Orange County proposals · Ngon Kim</title>
+  <title>Southern California proposals · Ngon Kim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -12,7 +12,13 @@
     h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(2.6rem, 6vw, 4rem); font-weight: 500; line-height: .95; margin: .4rem 0 0; }
     .kicker { letter-spacing: .22em; text-transform: uppercase; font-size: .72rem; color: #8C3A4A; }
     .lede { max-width: 38rem; color: #6E655E; line-height: 1.5; }
+    .tools { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; align-items: center; }
+    input, button { font: inherit; }
+    input { border: 1px solid #E4D9CC; background: #fff; border-radius: 999px; padding: .6rem 1rem; min-width: 16rem; }
+    button { border: 1px solid #E4D9CC; background: #fff; border-radius: 999px; padding: .4rem .8rem; cursor: pointer; }
+    button.on { background: #1C1714; color: #F6F1EA; border-color: #1C1714; }
     .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+    .card.hide { display: none; }
     .card { display: flex; gap: .9rem; text-decoration: none; color: inherit; background: #FFFCF8; border: 1px solid #E4D9CC; border-radius: 1.3rem; padding: 1.1rem; }
     .card:hover { border-color: #1C1714; }
     .swatch { width: 2.4rem; height: 2.4rem; border-radius: 999px; flex: none; }
@@ -26,92 +32,485 @@
 <body>
   <header>
     <p class="kicker">Ngon Kim · Web designer</p>
-    <h1>Eight Orange County proposals</h1>
-    <p class="lede">Each link is a design concept for a real salon: their name, city, and public rating. Menus, prices, and artists are samples. Lotus stays as the fictional base.</p>
+    <h1>Southern California proposals</h1>
+    <p class="lede">49 design concepts. Real names, cities, and published hours. Menus, prices, and artists are samples.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search salon or city" aria-label="Search salons" />
+      <button type="button" class="on" data-area="all">All</button>
+      <button type="button" data-area="oc">Orange County</button>
+      <button type="button" data-area="la">Los Angeles</button>
+      <span id="count"></span>
+    </div>
   </header>
-  <main class="grid">
-    <a class="card" href="./lotus-nail-lounge/">
+  <main class="grid" id="list">
+    <a class="card" href="./lotus-nail-lounge/" data-name="lotus nail lounge santa ana" data-area="oc">
     <span class="swatch" style="background:#8C3A4A"></span>
     <span>
       <strong>Lotus Nail Lounge</strong>
-      <em>Santa Ana · template</em>
+      <em>Santa Ana · Orange County</em>
       <p>The fictional base demo. Rebrand from a file beside this one.</p>
-      <small>Fictional studio</small>
+      <small></small>
     </span>
   </a>
-<a class="card" href="./lumina-nails-lounge/">
+<a class="card" href="./lumina-nails-lounge/" data-name="lumina nails lounge anaheim" data-area="oc">
     <span class="swatch" style="background:#9A6A45"></span>
     <span>
       <strong>Lumina Nails Lounge</strong>
-      <em>Anaheim</em>
+      <em>Anaheim · Orange County</em>
       <p>No website today — a first site, and a booking app of their own instead of GoCheckin.</p>
       <small>4.8 on Google · 292</small>
     </span>
   </a>
-<a class="card" href="./lux-nails-skincare/">
+<a class="card" href="./lux-nails-skincare/" data-name="lux nails &amp; skincare westminster" data-area="oc">
     <span class="swatch" style="background:#7A3048"></span>
     <span>
       <strong>Lux Nails &amp; Skincare</strong>
-      <em>Westminster</em>
+      <em>Westminster · Orange County</em>
       <p>Facebook only today. The proposal puts nails and facials on one book.</p>
       <small>5.0 on Google · 165</small>
     </span>
   </a>
-<a class="card" href="./o-happy-nails/">
+<a class="card" href="./o-happy-nails/" data-name="o happy nails anaheim" data-area="oc">
     <span class="swatch" style="background:#D4653E"></span>
     <span>
       <strong>O Happy Nails</strong>
-      <em>Anaheim</em>
+      <em>Anaheim · Orange County</em>
       <p>No website, and busy mornings. The pitch leads with “come when the chair is ready.”</p>
       <small>4.4 on Google · 399</small>
     </span>
   </a>
-<a class="card" href="./pandas-nail-bar/">
+<a class="card" href="./pandas-nail-bar/" data-name="panda&#39;s nail bar &amp; spa garden grove" data-area="oc">
     <span class="swatch" style="background:#2C6B4A"></span>
     <span>
       <strong>Panda&#39;s Nail Bar &amp; Spa</strong>
-      <em>Garden Grove</em>
+      <em>Garden Grove · Orange County</em>
       <p>Instagram only (@pandas_nailbar). A playful wordmark, still a proper book.</p>
       <small>4.7 on Google · 111</small>
     </span>
   </a>
-<a class="card" href="./jade-nails-spa/">
+<a class="card" href="./jade-nails-spa/" data-name="jade nails &amp; spa garden grove" data-area="oc">
     <span class="swatch" style="background:#1F6B54"></span>
     <span>
       <strong>Jade Nails &amp; Spa</strong>
-      <em>Garden Grove</em>
+      <em>Garden Grove · Orange County</em>
       <p>Books on a third-party LLDTEK page. The proposal is jade-green and theirs.</p>
       <small>4.9 on Google · 107</small>
     </span>
   </a>
-<a class="card" href="./envy-nail-bar/">
+<a class="card" href="./envy-nail-bar/" data-name="envy nail bar garden grove" data-area="oc">
     <span class="swatch" style="background:#0F6E56"></span>
     <span>
       <strong>Envy Nail Bar</strong>
-      <em>Garden Grove</em>
+      <em>Garden Grove · Orange County</em>
       <p>4.9 on Google and 4.6 on Yelp, and only an auto-generated mapsite page.</p>
       <small>4.9 on Google · 203 · 4.6 on Yelp · 275</small>
     </span>
   </a>
-<a class="card" href="./billion-nail-beauty-bar/">
+<a class="card" href="./billion-nail-beauty-bar/" data-name="billion nail &amp; beauty bar anaheim" data-area="oc">
     <span class="swatch" style="background:#8C7340"></span>
     <span>
       <strong>Billion Nail &amp; Beauty Bar</strong>
-      <em>Anaheim</em>
+      <em>Anaheim · Orange County</em>
       <p>The current site is a 2017 WordPress page and the menu is a PDF. This makes the menu a page.</p>
       <small>4.6 on Google · 310</small>
     </span>
   </a>
-<a class="card" href="./fleur-nail-spa/">
+<a class="card" href="./fleur-nail-spa/" data-name="fleur nail spa santa ana" data-area="oc">
     <span class="swatch" style="background:#A85A68"></span>
     <span>
       <strong>Fleur Nail Spa</strong>
-      <em>Santa Ana</em>
+      <em>Santa Ana · Orange County</em>
       <p>A thin GoCheckin page that says “Call for Appointment.” This is a floral, elegant book instead.</p>
       <small>4.2 on Yelp · 1,200</small>
     </span>
   </a>
+<a class="card" href="./red-polish-nail-lounge-hb/" data-name="red polish nail lounge huntington beach" data-area="oc">
+    <span class="swatch" style="background:#9E2B3A"></span>
+    <span>
+      <strong>Red Polish Nail Lounge</strong>
+      <em>Huntington Beach · Orange County</em>
+      <p>Built on the old GoDaddy Website Builder (footer © 2011–2026) with only a few images and a generic contact form</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./nano-organic-nail-spa-hb/" data-name="nano organic nail spa huntington beach" data-area="oc">
+    <span class="swatch" style="background:#3E6B4E"></span>
+    <span>
+      <strong>Nano Organic Nail Spa</strong>
+      <em>Huntington Beach · Orange County</em>
+      <p>Stock Mac Marketing Elementor template with a ZIP-code SEO headline (&#39;Nail Salon in Huntington Beach, CA 92646&#39;)</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./universal-nail-club-hb/" data-name="universal nail club huntington beach" data-area="oc">
+    <span class="swatch" style="background:#2C2C2C"></span>
+    <span>
+      <strong>Universal Nail Club</strong>
+      <em>Huntington Beach · Orange County</em>
+      <p>Minimal one-image site with a broken newsletter block (&#39;This newsletter signup form needs a storage option&#39;) visible to visitors</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./blue-orchid-nail-spa-cm/" data-name="blue orchid nail spa costa mesa" data-area="oc">
+    <span class="swatch" style="background:#3E6E9A"></span>
+    <span>
+      <strong>Blue Orchid Nail Spa</strong>
+      <em>Costa Mesa · Orange County</em>
+      <p>Default WordPress theme colors and a generic Calendly link for appointments</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./zen-nail-lounge-cm/" data-name="zen nail lounge cm costa mesa" data-area="oc">
+    <span class="swatch" style="background:#8C6239"></span>
+    <span>
+      <strong>Zen Nail Lounge CM</strong>
+      <em>Costa Mesa · Orange County</em>
+      <p>WordPress template with three slightly different emails listed (zennailloungecm / zennailloungcm / zennailloungetf) and an appointment form that routes through a third-party fee…</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./dylan-blue-nail-spa-cm/" data-name="dylan blue nail spa (costa mesa) costa mesa" data-area="oc">
+    <span class="swatch" style="background:#3E6E9A"></span>
+    <span>
+      <strong>Dylan Blue Nail Spa (Costa Mesa)</strong>
+      <em>Costa Mesa · Orange County</em>
+      <p>Very thin 4-image page covering two locations (Costa Mesa + Tustin) with conflicting suite formats</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./cozy-nail-studio-tustin/" data-name="cozy nail studio tustin" data-area="oc">
+    <span class="swatch" style="background:#C4653A"></span>
+    <span>
+      <strong>Cozy Nail Studio</strong>
+      <em>Tustin · Orange County</em>
+      <p>Three-image builder site whose only headline is &#39;Exquisite Manicures and Pedicures&#39;</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./ania-nail-atelier-irvine/" data-name="ania nail atelier irvine" data-area="oc">
+    <span class="swatch" style="background:#2C2C2C"></span>
+    <span>
+      <strong>Ania Nail Atelier</strong>
+      <em>Irvine · Orange County</em>
+      <p>Small WordPress site with gray default styling</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./perle-nails-orange/" data-name="perle nails orange" data-area="oc">
+    <span class="swatch" style="background:#C4899A"></span>
+    <span>
+      <strong>Perle Nails</strong>
+      <em>Orange · Orange County</em>
+      <p>Mac Marketing Elementor template with only four images</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./omni-organic-nails-orange/" data-name="omni organic nails orange" data-area="oc">
+    <span class="swatch" style="background:#3E6B4E"></span>
+    <span>
+      <strong>Omni Organic Nails</strong>
+      <em>Orange · Orange County</em>
+      <p>Wix site whose page title is still the default &#39;Home | Main Website&#39; (© 2023), with a classic Mindbody widget for booking.</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./demure-nails-spa-orange/" data-name="demure nails &amp; spa orange" data-area="oc">
+    <span class="swatch" style="background:#C98B84"></span>
+    <span>
+      <strong>Demure Nails &amp; Spa</strong>
+      <em>Orange · Orange County</em>
+      <p>Generic Mac Marketing template (© 2025) with ZIP-code SEO headline</p>
+      <small>4.9 on Yelp · 39</small>
+    </span>
+  </a>
+<a class="card" href="./nailicious-spa-orange/" data-name="nailicious &amp; spa orange" data-area="oc">
+    <span class="swatch" style="background:#C98B84"></span>
+    <span>
+      <strong>Nailicious &amp; Spa</strong>
+      <em>Orange · Orange County</em>
+      <p>Heavy WPBakery + Slider Revolution build with ~40 images on the homepage</p>
+      <small>4.5 on Yelp · 414</small>
+    </span>
+  </a>
+<a class="card" href="./helios-nails-fullerton/" data-name="helios nails fullerton" data-area="oc">
+    <span class="swatch" style="background:#C6A15B"></span>
+    <span>
+      <strong>Helios Nails</strong>
+      <em>Fullerton · Orange County</em>
+      <p>GoCheckin template site</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./ms-nails-spa-fullerton/" data-name="ms nails &amp; spa fullerton" data-area="oc">
+    <span class="swatch" style="background:#3E6B4E"></span>
+    <span>
+      <strong>MS Nails &amp; Spa</strong>
+      <em>Fullerton · Orange County</em>
+      <p>Slider Revolution WordPress site (© 2023) repeating &#39;MS Nail &amp; Spa&#39; as every heading</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./bellavie-nail-lounge-nb/" data-name="bellavie nail lounge newport beach" data-area="oc">
+    <span class="swatch" style="background:#C6A15B"></span>
+    <span>
+      <strong>Bellavie Nail Lounge</strong>
+      <em>Newport Beach · Orange County</em>
+      <p>Old GoDaddy Website Builder site last updated around 2018 with just three images and no services menu or online booking.</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./nata-nails-nb/" data-name="nata nails newport beach" data-area="oc">
+    <span class="swatch" style="background:#C98B84"></span>
+    <span>
+      <strong>Nata Nails</strong>
+      <em>Newport Beach · Orange County</em>
+      <p>WPBakery/Slider Revolution template</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./modern-nails-studio-laguna/" data-name="modern nails studio laguna beach" data-area="oc">
+    <span class="swatch" style="background:#3D6D78"></span>
+    <span>
+      <strong>Modern Nails Studio</strong>
+      <em>Laguna Beach · Orange County</em>
+      <p>Stock Mac Marketing template (© 2024) with a ZIP-code headline</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./ocean-nailbar-laguna/" data-name="ocean nailbar laguna beach" data-area="oc">
+    <span class="swatch" style="background:#3D6D78"></span>
+    <span>
+      <strong>Ocean NailBar</strong>
+      <em>Laguna Beach · Orange County</em>
+      <p>GoDaddy Website Builder site (© 2011/2018 markers) with three images and no booking or menu prices.</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./green-nail-bar-mv/" data-name="green nail bar mission viejo" data-area="oc">
+    <span class="swatch" style="background:#3E6B4E"></span>
+    <span>
+      <strong>Green Nail Bar</strong>
+      <em>Mission Viejo · Orange County</em>
+      <p>Mac Marketing WordPress template</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./pink-polly-nail-bar-mv/" data-name="pink polly nail bar mission viejo" data-area="oc">
+    <span class="swatch" style="background:#C4899A"></span>
+    <span>
+      <strong>Pink Polly Nail Bar</strong>
+      <em>Mission Viejo · Orange County</em>
+      <p>Older GoCheckin v2 template with a © 2022 footer and no real headings (30 images, no text hierarchy).</p>
+      <small>4.3 on Yelp · 265</small>
+    </span>
+  </a>
+<a class="card" href="./trae-gloss-nail-spa-lf/" data-name="trae&#39;gloss nail spa lake forest" data-area="oc">
+    <span class="swatch" style="background:#C98B84"></span>
+    <span>
+      <strong>Trae&#39;Gloss Nail Spa</strong>
+      <em>Lake Forest · Orange County</em>
+      <p>Nicely styled custom site but with no online booking path — a booking app is the clear add-on.</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./herbal-nails-spa-yorba-linda/" data-name="herbal nails &amp; spa yorba linda" data-area="oc">
+    <span class="swatch" style="background:#3E6B4E"></span>
+    <span>
+      <strong>Herbal Nails &amp; Spa</strong>
+      <em>Yorba Linda · Orange County</em>
+      <p>Recently refreshed site, but booking still sends clients to a separate Galaxy Access page with no tech choice in-site.</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./glowz-nail-lounge-brea/" data-name="glowz nail lounge brea" data-area="oc">
+    <span class="swatch" style="background:#C6A15B"></span>
+    <span>
+      <strong>Glowz Nail Lounge</strong>
+      <em>Brea · Orange County</em>
+      <p>Mac Marketing Elementor template with ZIP-code headline</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./pixie-dust-nail-bar-brea/" data-name="pixie dust nail bar brea" data-area="oc">
+    <span class="swatch" style="background:#C4899A"></span>
+    <span>
+      <strong>Pixie Dust Nail Bar</strong>
+      <em>Brea · Orange County</em>
+      <p>Single-image page</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./chill-nails-spa-cypress/" data-name="chill nails spa cypress" data-area="oc">
+    <span class="swatch" style="background:#8C6239"></span>
+    <span>
+      <strong>Chill Nails Spa</strong>
+      <em>Cypress · Orange County</em>
+      <p>Mac Marketing Elementor template (© 2025) with ZIP-code SEO headings repeated (&#39;Manicure 90630, Pedicure 90630&#39;).</p>
+      <small>4.3 on Yelp · 72</small>
+    </span>
+  </a>
+<a class="card" href="./fendy-nail-lounge-cypress/" data-name="fendy nail lounge cypress" data-area="oc">
+    <span class="swatch" style="background:#8C6239"></span>
+    <span>
+      <strong>Fendy Nail Lounge</strong>
+      <em>Cypress · Orange County</em>
+      <p>GoCheckin v2 template (© 2024) with no text headings and ~33 images</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./rainbow-nails-buena-park/" data-name="rainbow nails buena park" data-area="oc">
+    <span class="swatch" style="background:#C4653A"></span>
+    <span>
+      <strong>Rainbow Nails</strong>
+      <em>Buena Park · Orange County</em>
+      <p>Basic WordPress site with default blue link colors and hours written in &#39;9h30&#39; format</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./iris-nails-fountain-valley/" data-name="iris nails fountain valley" data-area="oc">
+    <span class="swatch" style="background:#C4653A"></span>
+    <span>
+      <strong>Iris Nails</strong>
+      <em>Fountain Valley · Orange County</em>
+      <p>Simple WordPress site that lists prices (e.g., Classic Manicure $20) but has no real online booking flow.</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./rex-nails-long-beach/" data-name="rex nails long beach" data-area="la">
+    <span class="swatch" style="background:#2C2C2C"></span>
+    <span>
+      <strong>Rex Nails</strong>
+      <em>Long Beach · Los Angeles</em>
+      <p>Mac Marketing template (© 2022) whose top headings are just &#39;CONTACTS / HOURS / LOCATION&#39;.</p>
+      <small>4.2 on Yelp · 264</small>
+    </span>
+  </a>
+<a class="card" href="./nailsneedlove-studio-long-beach/" data-name="nailsneedlove studio ii long beach" data-area="la">
+    <span class="swatch" style="background:#C6A15B"></span>
+    <span>
+      <strong>NailsNeedLove Studio II</strong>
+      <em>Long Beach · Los Angeles</em>
+      <p>GoCheckin/Fastboy template with ~62 images on the homepage and no headings — heavy on mobile.</p>
+      <small>4.6 on Yelp · 291</small>
+    </span>
+  </a>
+<a class="card" href="./phancy-nails-spa-long-beach/" data-name="phancy nails and spa long beach" data-area="la">
+    <span class="swatch" style="background:#C98B84"></span>
+    <span>
+      <strong>Phancy Nails and Spa</strong>
+      <em>Long Beach · Los Angeles</em>
+      <p>GoDaddy Website Builder site (© 2017 markers) with three images and no menu or booking.</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./love-nail-cerritos/" data-name="love nail cerritos cerritos" data-area="la">
+    <span class="swatch" style="background:#C4899A"></span>
+    <span>
+      <strong>Love Nail Cerritos</strong>
+      <em>Cerritos · Los Angeles</em>
+      <p>Template site whose section headings are just &#39;PEDICURE / MANICURE / EYE LASH&#39;</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./the-nail-pro-lakewood/" data-name="the nail pro lakewood" data-area="la">
+    <span class="swatch" style="background:#C98B84"></span>
+    <span>
+      <strong>The Nail Pro</strong>
+      <em>Lakewood · Los Angeles</em>
+      <p>Elementor template (© 2024) with ZIP-code headline and no online booking.</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./nailax-torrance/" data-name="nailax torrance" data-area="la">
+    <span class="swatch" style="background:#8C6239"></span>
+    <span>
+      <strong>NaiLAX</strong>
+      <em>Torrance · Los Angeles</em>
+      <p>Mac Marketing Elementor template with a stale © 2023 footer</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./precious-pearl-redondo/" data-name="precious pearl nails &amp; spa redondo beach" data-area="la">
+    <span class="swatch" style="background:#3D6D78"></span>
+    <span>
+      <strong>Precious Pearl Nails &amp; Spa</strong>
+      <em>Redondo Beach · Los Angeles</em>
+      <p>Mac Marketing template with 34 images and ZIP-code headline</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./blu-nail-lounge-hermosa/" data-name="b&#39;lu nail lounge hermosa beach" data-area="la">
+    <span class="swatch" style="background:#3D6D78"></span>
+    <span>
+      <strong>B&#39;Lu Nail Lounge</strong>
+      <em>Hermosa Beach · Los Angeles</em>
+      <p>Mac Marketing template with ZIP-code headline</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./bliss-nail-lounge-hermosa/" data-name="bliss nail lounge hermosa beach" data-area="la">
+    <span class="swatch" style="background:#C98B84"></span>
+    <span>
+      <strong>Bliss Nail Lounge</strong>
+      <em>Hermosa Beach · Los Angeles</em>
+      <p>GoCheckin Bootstrap template with conflicting Saturday hours and a second phone (714-873-9200) shown.</p>
+      <small></small>
+    </span>
+  </a>
+<a class="card" href="./nail-ink-spa-burbank/" data-name="nail ink and spa burbank" data-area="la">
+    <span class="swatch" style="background:#2C2C2C"></span>
+    <span>
+      <strong>Nail Ink and Spa</strong>
+      <em>Burbank · Los Angeles</em>
+      <p>Wix site with fun package names (&#39;The Quick Ink&#39;) but no online booking</p>
+      <small>4.1 on Yelp · 499</small>
+    </span>
+  </a>
+<a class="card" href="./aura-nail-lab-santa-monica/" data-name="aura nail lab santa monica" data-area="la">
+    <span class="swatch" style="background:#C6A15B"></span>
+    <span>
+      <strong>Aura Nail Lab</strong>
+      <em>Santa Monica · Los Angeles</em>
+      <p>Mac Marketing template (&#39;Nail Spa In Santa Monica, CA 90404&#39;) with an &#39;About Me&#39; section — artist-led but generic.</p>
+      <small>5.0 on Yelp · 29</small>
+    </span>
+  </a>
+<a class="card" href="./queen-b-nail-salon-weho/" data-name="queen b nail &amp; hair salon west hollywood" data-area="la">
+    <span class="swatch" style="background:#C4899A"></span>
+    <span>
+      <strong>Queen B Nail &amp; Hair Salon</strong>
+      <em>West Hollywood · Los Angeles</em>
+      <p>SEO-style keyword site (domain westhollywoodnails.com) with long service lists</p>
+      <small></small>
+    </span>
+  </a>
   </main>
-  <footer>Design concept by Ngon Kim, Web Designer</footer>
+  <footer>Design concept by Ngon Kim, Web Designer.</footer>
+  <script>
+    const q = document.getElementById('q')
+    const cards = [...document.querySelectorAll('.card')]
+    let area = 'all'
+    function apply() {
+      const query = q.value.trim().toLowerCase()
+      let n = 0
+      for (const card of cards) {
+        const okArea = area === 'all' || card.dataset.area === area
+        const okQuery = !query || card.dataset.name.includes(query)
+        const show = okArea && okQuery
+        card.classList.toggle('hide', !show)
+        if (show) n++
+      }
+      document.getElementById('count').textContent = n + ' salons'
+    }
+    q.addEventListener('input', apply)
+    for (const button of document.querySelectorAll('.tools button')) {
+      button.addEventListener('click', () => {
+        area = button.dataset.area
+        for (const b of document.querySelectorAll('.tools button')) b.classList.toggle('on', b === button)
+        apply()
+      })
+    }
+    apply()
+  </script>
 </body>
 </html>
