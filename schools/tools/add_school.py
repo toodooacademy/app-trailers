@@ -6,7 +6,8 @@ Run from the schools/ folder:
   python3 tools/add_school.py \
       --slug towers-elementary --name "Towers Elementary PTA" --school "Towers Elementary" \
       --type pta --address "5600 Towers St, Torrance, CA 90503" --city Torrance \
-      --demo-url https://example.com/the-live-demo/
+      --demo-url https://clover-booster-demo.onrender.com/preview/<slug>/
+Every school demo must be built on Clover's template (see BOT_INSTRUCTIONS.md).
 
 What it does (stops with a clear message if any step fails):
   1. Checks the slug is new and the demo URL answers HTTP 200 over HTTPS.
@@ -55,6 +56,8 @@ def main():
     doc = json.load(open(path))
     if any(s["slug"] == a.slug for s in doc["schools"]):
         sys.exit("slug already exists: " + a.slug)
+    if not a.demo_url.startswith("https://clover-booster-demo.onrender.com/"):
+        print("WARNING: school demos must be built on the Clover template (clover-booster-demo /preview/<slug>/). See BOT_INSTRUCTIONS.md.")
     if not a.demo_url.startswith("https://"):
         sys.exit("demo URL must be https")
     st = http_status(a.demo_url)
