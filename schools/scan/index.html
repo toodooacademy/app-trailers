@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#fbfbfd">
+<title>Finding your school · TOP Consulting</title>
+<style>
+:root{--ink:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--bg:#fbfbfd;--card:#fff;--blue:#0071e3;--blue2:#0a84ff;--soft:#f5f5f7}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);letter-spacing:-.005em;line-height:1.45}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:999px;padding:.8rem 1.35rem;font:600 1rem/1 inherit;font-family:inherit;cursor:pointer;background:var(--blue);color:#fff;transition:transform .15s,background .15s}
+.btn:hover{background:var(--blue2);transform:translateY(-1px)}
+.btn.ghost{background:var(--soft);color:var(--ink)}.btn.ghost:hover{background:#ebebf0}
+
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(1200px 500px at 50% -10%,#e8f1fd,transparent),var(--bg)}
+.card{width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:38px 28px 30px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.07);animation:rise .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.ring{width:64px;height:64px;margin:0 auto 22px;border-radius:50%;border:4px solid #e5eefb;border-top-color:var(--blue);animation:spin 1s linear infinite}
+.ring.done{animation:none;border-color:#34c759;position:relative}
+.ring.done::after{content:"";position:absolute;left:19px;top:10px;width:14px;height:26px;border:solid #34c759;border-width:0 4px 4px 0;transform:rotate(45deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:clamp(1.9rem,6vw,2.4rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 .4em}
+p{margin:0;color:var(--muted);font-size:1.05rem}
+.actions{display:flex;flex-direction:column;gap:.7rem;margin-top:26px}
+.actions[hidden]{display:none}
+.small{display:block;margin-top:18px;font-size:.92rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.bar{height:4px;background:#eef2f8;border-radius:4px;overflow:hidden;margin-top:22px}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:4px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main class="card" role="status" aria-live="polite">
+ <div class="ring" id="ring"></div>
+ <h1 id="title">Finding your school…</h1>
+ <p id="sub">Tap Allow when your phone asks for location.</p>
+ <div class="bar" id="bar" hidden><i id="fill"></i></div>
+ <div class="actions" id="actions" hidden>
+  <a class="btn" id="go" href="#">Open now</a>
+ </div>
+ <a class="small" id="all" href="../">Not your school? Browse all schools</a>
+</main>
+<script>
+(function(){
+ var P=new URLSearchParams(location.search);
+ var title=document.getElementById('title'),sub=document.getElementById('sub'),ring=document.getElementById('ring'),
+     actions=document.getElementById('actions'),go=document.getElementById('go'),all=document.getElementById('all'),bar=document.getElementById('bar'),fill=document.getElementById('fill');
+ var DRY=P.has('dry'),DEFAULT_R=800;
+ function hav(a,b,c,d){var R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h));}
+ function toDirectory(pos,why){
+  var u='../'+(pos?'?lat='+pos.lat.toFixed(6)+'&lng='+pos.lng.toFixed(6):'');
+  all.href=u;title.textContent='Here are all our schools';sub.textContent=why;ring.className='ring done';
+  document.title='Schools · TOP Consulting';
+  window.__scanResult={action:'directory',url:u};
+  if(!DRY)setTimeout(function(){location.replace(u);},1400);
+ }
+ function open(s,d){
+  title.textContent='Opening '+(s.school||s.name)+'…';sub.textContent=s.address;ring.className='ring done';
+  go.href=s.demo_url;go.textContent='Open now';actions.hidden=false;bar.hidden=false;
+  document.title='Opening '+(s.school||s.name);
+  window.__scanResult={action:'open',slug:s.slug,url:s.demo_url,distance_m:d==null?null:Math.round(d)};
+  fill.style.transition='width 1s linear';requestAnimationFrame(function(){requestAnimationFrame(function(){fill.style.width='100%';});});
+  if(!DRY)setTimeout(function(){location.replace(s.demo_url);},1000);
+ }
+ function decide(DATA,pos){
+  var R=DATA.default_radius_meters||DEFAULT_R,best=null;
+  DATA.schools.forEach(function(s){var d=hav(pos.lat,pos.lng,s.lat,s.lng),r=s.radius_meters||R;if(d<=r&&(!best||d<best.d))best={s:s,d:d};});
+  if(best)open(best.s,best.d);else toDirectory(pos,'We could not match a school at your spot, so here is the full list.');
+ }
+ fetch('../schools.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(DATA){
+  var ts=P.get('test_slug');
+  if(ts){ts=ts.toLowerCase();var m=DATA.schools.filter(function(s){return s.slug===ts||(s.aliases||[]).indexOf(ts)>-1;})[0];
+   if(m){open(m,0);return;} toDirectory(null,'That school is not on the list yet.');return;}
+  var tla=parseFloat(P.get('test_lat')),tln=parseFloat(P.get('test_lng'));
+  if(isFinite(tla)&&isFinite(tln)){decide(DATA,{lat:tla,lng:tln});return;}
+  if(!navigator.geolocation){toDirectory(null,'Location is not available, so here is the full list.');return;}
+  navigator.geolocation.getCurrentPosition(function(p){decide(DATA,{lat:p.coords.latitude,lng:p.coords.longitude});},
+   function(){toDirectory(null,'Location is off, so here is the full list. Search for your school.');},
+   {enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+ }).catch(function(){toDirectory(null,'Here is the full list.');});
+})();
+</script></body></html>
