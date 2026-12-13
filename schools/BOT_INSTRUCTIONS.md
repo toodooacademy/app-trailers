@@ -113,6 +113,23 @@ sponsors, newsletter, meeting minutes, budget, English/Spanish, and the admin da
 
 Fields: `slug` unique kebab-case; `type` is `booster`, `pta`, `school` or `tutoring`; `radius_meters` optional (default 800; use a bigger number only for a big campus, a smaller one if two schools are close together); `aliases` optional extra names for `test_slug`. Keep the JSON valid (check with `python3 -m json.tool schools/schools.json`).
 
+## School Onboarding, Billing & Plan Lock-In Rule (required)
+
+Full spec (read it before any billing or plan work): **https://github.com/toodooacademy/toodoo-school-platform/blob/main/specs/school-billing-plan-lockin-rule.md**
+
+It is built and live in Kevin's Control Board at https://toodoo-school-platform.onrender.com (Plans & Billing tab). Each school's own plan screen is `https://toodoo-school-platform.onrender.com/school/<school-id>`.
+
+1. **Site acceptance (first-time setup).** When a school accepts its site, it adds a payment method (Stripe) and picks:
+   - **Hosting plan:** **Basic $19/mo**, **Full School $39/mo**, or **All-in-One + SMS $69/mo**. These names and prices are fixed.
+   - **Monthly Maintenance Service Plan:** on or off (default $49/mo; price and description set in Kevin's Admin Settings).
+   - **Billing cycle:** **Monthly**, **Annual** (default 2 months free), or **Multi-Year** (default 2-year term at 25% off). Both discounts and the term are set in Admin Settings.
+   - **Acceptance wording:** a required checkbox plus signer name and title saying the school itself chose these selections and understands it is a recurring monthly plan (or recurring annual / multi-year plan when picked). Accept stays disabled until it is checked.
+2. **Lock-in.** Once accepted and paid, plan, cycle and maintenance lock. The school must contact us to change them. All 3 hosting plans stay visible on the school's plan screen, with the current plan marked, so it can see upgrade options anytime.
+3. **Code-gated changes.** After lock-in, a change needs Kevin's master unlock code or an approved one-time switch code (`SW-XXXX-XXXX`). The flow: school sends a change request, it shows up in Kevin's **Plan Change Approvals** queue, Kevin approves (code is generated) or declines, the code appears on the school's request screen, the school applies it, and the plan switches and re-locks. Never change a locked school's plan by editing data, and never share or commit the master code.
+4. **Master dashboard sync.** Every school's hosting plan (or "Not yet accepted"), billing cycle, maintenance on/off, payment status (Active / Pending Setup / Past Due / Canceled) and pending change requests sync into Kevin's dashboard, with live counts per plan, per billing cycle, on maintenance, and a pending-approvals badge.
+
+Stripe runs in demo mode (test card, nothing charged) until `STRIPE_PUBLISHABLE_KEY` and `STRIPE_SECRET_KEY` are added on Render. After that it goes live with no code changes. Don't contact any school about plans or billing unless Kevin says to.
+
 ## Rules
 
 - **Never invent** an address, coordinates or URL. Every entry needs the real street address, geocoded coordinates, and a demo URL you just saw return 200.
