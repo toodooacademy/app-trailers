@@ -4301,6 +4301,20 @@
       "added_at": "2026-12-13",
       "has_pta_website": true,
       "pta_website_url": "https://www.willowpta.com/"
+    },
+    {
+      "slug": "oak-park-high-school-pfa",
+      "name": "Oak Park High School PFA",
+      "school": "Oak Park High School",
+      "type": "pta",
+      "address": "899 Kanan Road, Oak Park, CA 91377",
+      "city": "Oak Park",
+      "lat": 34.181086,
+      "lng": -118.765171,
+      "demo_url": "https://clover-booster-demo.onrender.com/preview/oak-park-high-school-pfa/",
+      "thumbnail": "thumbnails/oak-park-high-school-pfa.jpg",
+      "radius_meters": 800,
+      "added_at": "2026-12-13"
     }
   ]
 }
