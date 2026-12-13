@@ -43,6 +43,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(251,251,253,.8);backdrop
 .row{margin-top:auto;padding-top:12px;display:flex;gap:.6rem;align-items:center;justify-content:space-between}
 .row .btn{padding:.6rem 1.05rem;font-size:.92rem;white-space:nowrap;flex:none}
 .link{font-size:.78rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.near-banner{display:none;margin:0 0 22px;padding:18px 22px;background:#fff;border:1px solid var(--line);border-radius:22px;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.04);grid-column:1/-1}.near-banner.on{display:block;animation:rise .5s both}.near-banner h2{margin:0 0 .2em;font-size:1.35rem;letter-spacing:-.02em}.near-banner p{margin:0;color:var(--muted)}
 .empty{text-align:center;color:var(--muted);padding:50px 0;grid-column:1/-1}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.88rem;text-align:center}
 @media(max-width:600px){.hero{padding-top:48px}.grid{grid-template-columns:1fr}}
@@ -60,6 +61,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
   </div>
   <div class="meta"><span class="badge" id="count">…</span><span id="note"></span></div>
  </section>
+ <div class="near-banner" id="banner" role="status"><h2>Closest schools with a demo near you</h2><p>Nearest first, with the distance from where you are. Tap a school to open its site.</p></div>
  <section class="grid" id="grid" aria-live="polite"></section>
 </main>
 <footer><div class="wrap">Built by TOP Consulting · (310) 806-3391</div></footer>
@@ -67,7 +69,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 (function(){
  var P=new URLSearchParams(location.search);
  if(P.has('scan')){ P.delete('scan'); location.replace('scan/'+(P.toString()?'?'+P.toString():'')); return; }
- var grid=document.getElementById('grid'),q=document.getElementById('q'),count=document.getElementById('count'),note=document.getElementById('note'),near=document.getElementById('near');
+ var grid=document.getElementById('grid'),q=document.getElementById('q'),count=document.getElementById('count'),note=document.getElementById('note'),banner=document.getElementById('banner'),near=document.getElementById('near');
  var DATA=null,pos=null;
  var TYPES={booster:'Booster club',pta:'PTA',school:'School',tutoring:'After-school'};
  function hav(a,b,c,d){var R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h));}
@@ -75,6 +77,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
  var PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
  function draw(){
+  banner.className='near-banner'+(pos?' on':'');
   var term=q.value.trim().toLowerCase(),list=DATA.schools.map(function(s){var o=Object.create(s);o.dist=pos?hav(pos.lat,pos.lng,s.lat,s.lng):null;return o;});
   if(term){list=list.filter(function(s){return [s.name,s.school,s.city,s.address,TYPES[s.type]||''].join(' ').toLowerCase().indexOf(term)>-1;});}
   list.sort(function(a,b){return pos?a.dist-b.dist:(a.city+a.name).localeCompare(b.city+b.name);});
