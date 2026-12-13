@@ -1,0 +1,843 @@
+{
+  "version": 1,
+  "updated": "2026-12-12",
+  "default_radius_meters": 800,
+  "salons": [
+    {
+      "slug": "lumina-nails-lounge",
+      "name": "Lumina Nails Lounge",
+      "address": "3474 E Orangethorpe Ave, Ste B, Anaheim, CA 92806",
+      "city": "Anaheim",
+      "county": "Orange County",
+      "lat": 33.868606,
+      "lng": -117.846618,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/lumina-nails-lounge/",
+      "thumbnail": "thumbnails/lumina-nails-lounge.jpg",
+      "qr": "qr/salons/lumina-nails-lounge.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "lumina"
+      ]
+    },
+    {
+      "slug": "lux-nails-skincare",
+      "name": "Lux Nails & Skincare",
+      "address": "16521 Magnolia St, Westminster, CA 92683",
+      "city": "Westminster",
+      "county": "Orange County",
+      "lat": 33.722853,
+      "lng": -117.972147,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/lux-nails-skincare/",
+      "thumbnail": "thumbnails/lux-nails-skincare.jpg",
+      "qr": "qr/salons/lux-nails-skincare.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "lux",
+        "lux-nails"
+      ]
+    },
+    {
+      "slug": "o-happy-nails",
+      "name": "O Happy Nails",
+      "address": "700 W Orangewood Ave, Unit 1A, Anaheim, CA 92802",
+      "city": "Anaheim",
+      "county": "Orange County",
+      "lat": 33.796001,
+      "lng": -117.916955,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/o-happy-nails/",
+      "thumbnail": "thumbnails/o-happy-nails.jpg",
+      "qr": "qr/salons/o-happy-nails.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "o-happy",
+        "ohappy"
+      ]
+    },
+    {
+      "slug": "pandas-nail-bar",
+      "name": "Panda's Nail Bar & Spa",
+      "address": "8762 Garden Grove Blvd, Ste 103, Garden Grove, CA 92844",
+      "city": "Garden Grove",
+      "county": "Orange County",
+      "lat": 33.773797,
+      "lng": -117.980025,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/pandas-nail-bar/",
+      "thumbnail": "thumbnails/pandas-nail-bar.jpg",
+      "qr": "qr/salons/pandas-nail-bar.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "pandas",
+        "pandas-nailbar"
+      ]
+    },
+    {
+      "slug": "jade-nails-spa",
+      "name": "Jade Nails & Spa",
+      "address": "11023 Magnolia St, Garden Grove, CA 92841",
+      "city": "Garden Grove",
+      "county": "Orange County",
+      "lat": 33.80256,
+      "lng": -117.975425,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/jade-nails-spa/",
+      "thumbnail": "thumbnails/jade-nails-spa.jpg",
+      "qr": "qr/salons/jade-nails-spa.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "jade"
+      ]
+    },
+    {
+      "slug": "envy-nail-bar",
+      "name": "Envy Nail Bar",
+      "address": "6066 Chapman Ave, Garden Grove, CA 92845",
+      "city": "Garden Grove",
+      "county": "Orange County",
+      "lat": 33.788353,
+      "lng": -118.027498,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/envy-nail-bar/",
+      "thumbnail": "thumbnails/envy-nail-bar.jpg",
+      "qr": "qr/salons/envy-nail-bar.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "envy"
+      ]
+    },
+    {
+      "slug": "billion-nail-beauty-bar",
+      "name": "Billion Nail & Beauty Bar",
+      "address": "2223 W Ball Rd, Anaheim, CA 92804",
+      "city": "Anaheim",
+      "county": "Orange County",
+      "lat": 33.817836,
+      "lng": -117.960182,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/billion-nail-beauty-bar/",
+      "thumbnail": "thumbnails/billion-nail-beauty-bar.jpg",
+      "qr": "qr/salons/billion-nail-beauty-bar.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "billion"
+      ]
+    },
+    {
+      "slug": "fleur-nail-spa",
+      "name": "Fleur Nail Spa",
+      "address": "2723 N Bristol St, Ste D5, Santa Ana, CA 92706",
+      "city": "Santa Ana",
+      "county": "Orange County",
+      "lat": 33.773783,
+      "lng": -117.884613,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/fleur-nail-spa/",
+      "thumbnail": "thumbnails/fleur-nail-spa.jpg",
+      "qr": "qr/salons/fleur-nail-spa.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "fleur"
+      ]
+    },
+    {
+      "slug": "red-polish-nail-lounge-hb",
+      "name": "Red Polish Nail Lounge",
+      "address": "7460 Edinger Ave, Huntington Beach, CA 92647",
+      "city": "Huntington Beach",
+      "county": "Orange County",
+      "lat": 33.72999,
+      "lng": -117.99863,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/red-polish-nail-lounge-hb/",
+      "thumbnail": "thumbnails/red-polish-nail-lounge-hb.jpg",
+      "qr": "qr/salons/red-polish-nail-lounge-hb.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "red-polish"
+      ]
+    },
+    {
+      "slug": "nano-organic-nail-spa-hb",
+      "name": "Nano Organic Nail Spa",
+      "address": "8112 Talbert Ave #102, Huntington Beach, CA 92646",
+      "city": "Huntington Beach",
+      "county": "Orange County",
+      "lat": 33.701069,
+      "lng": -117.987653,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/nano-organic-nail-spa-hb/",
+      "thumbnail": "thumbnails/nano-organic-nail-spa-hb.jpg",
+      "qr": "qr/salons/nano-organic-nail-spa-hb.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "nano-organic",
+        "nano"
+      ]
+    },
+    {
+      "slug": "universal-nail-club-hb",
+      "name": "Universal Nail Club",
+      "address": "10090 Adams Ave Suite 15, Huntington Beach, CA 92646",
+      "city": "Huntington Beach",
+      "county": "Orange County",
+      "lat": 33.672256,
+      "lng": -117.952366,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/universal-nail-club-hb/",
+      "thumbnail": "thumbnails/universal-nail-club-hb.jpg",
+      "qr": "qr/salons/universal-nail-club-hb.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "universal-nail-club",
+        "universal"
+      ]
+    },
+    {
+      "slug": "blue-orchid-nail-spa-cm",
+      "name": "Blue Orchid Nail Spa",
+      "address": "1918 Harbor Blvd, Costa Mesa, CA 92627",
+      "city": "Costa Mesa",
+      "county": "Orange County",
+      "lat": 33.644502,
+      "lng": -117.918587,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/blue-orchid-nail-spa-cm/",
+      "thumbnail": "thumbnails/blue-orchid-nail-spa-cm.jpg",
+      "qr": "qr/salons/blue-orchid-nail-spa-cm.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "blue-orchid"
+      ]
+    },
+    {
+      "slug": "zen-nail-lounge-cm",
+      "name": "Zen Nail Lounge CM",
+      "address": "2300 Harbor Blvd, Ste K3, Costa Mesa, CA 92626",
+      "city": "Costa Mesa",
+      "county": "Orange County",
+      "lat": 33.658844,
+      "lng": -117.916601,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/zen-nail-lounge-cm/",
+      "thumbnail": "thumbnails/zen-nail-lounge-cm.jpg",
+      "qr": "qr/salons/zen-nail-lounge-cm.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "zen-nail-lounge",
+        "zen"
+      ]
+    },
+    {
+      "slug": "dylan-blue-nail-spa-cm",
+      "name": "Dylan Blue Nail Spa (Costa Mesa)",
+      "address": "2701 Harbor Blvd, Suite E004, Costa Mesa, CA 92626",
+      "city": "Costa Mesa",
+      "county": "Orange County",
+      "lat": 33.671845,
+      "lng": -117.920346,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/dylan-blue-nail-spa-cm/",
+      "thumbnail": "thumbnails/dylan-blue-nail-spa-cm.jpg",
+      "qr": "qr/salons/dylan-blue-nail-spa-cm.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "dylan-blue",
+        "dylan"
+      ]
+    },
+    {
+      "slug": "cozy-nail-studio-tustin",
+      "name": "Cozy Nail Studio",
+      "address": "1165 Irvine Blvd, Tustin, CA 92780",
+      "city": "Tustin",
+      "county": "Orange County",
+      "lat": 33.748027,
+      "lng": -117.808367,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/cozy-nail-studio-tustin/",
+      "thumbnail": "thumbnails/cozy-nail-studio-tustin.jpg",
+      "qr": "qr/salons/cozy-nail-studio-tustin.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "cozy-nail-studio",
+        "cozy"
+      ]
+    },
+    {
+      "slug": "ania-nail-atelier-irvine",
+      "name": "Ania Nail Atelier",
+      "address": "6282 Irvine Blvd, Suite 32, Irvine, CA 92620",
+      "city": "Irvine",
+      "county": "Orange County",
+      "lat": 33.697148,
+      "lng": -117.743053,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/ania-nail-atelier-irvine/",
+      "thumbnail": "thumbnails/ania-nail-atelier-irvine.jpg",
+      "qr": "qr/salons/ania-nail-atelier-irvine.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "ania"
+      ]
+    },
+    {
+      "slug": "perle-nails-orange",
+      "name": "Perle Nails",
+      "address": "732 N Tustin St, Orange, CA 92867",
+      "city": "Orange",
+      "county": "Orange County",
+      "lat": 33.799556,
+      "lng": -117.835735,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/perle-nails-orange/",
+      "thumbnail": "thumbnails/perle-nails-orange.jpg",
+      "qr": "qr/salons/perle-nails-orange.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "perle"
+      ]
+    },
+    {
+      "slug": "omni-organic-nails-orange",
+      "name": "Omni Organic Nails",
+      "address": "7630 E Chapman Ave, Suite C, Orange, CA 92869",
+      "city": "Orange",
+      "county": "Orange County",
+      "lat": 33.794981,
+      "lng": -117.772012,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/omni-organic-nails-orange/",
+      "thumbnail": "thumbnails/omni-organic-nails-orange.jpg",
+      "qr": "qr/salons/omni-organic-nails-orange.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "omni"
+      ]
+    },
+    {
+      "slug": "demure-nails-spa-orange",
+      "name": "Demure Nails & Spa",
+      "address": "1968 N Tustin St, Orange, CA 92865",
+      "city": "Orange",
+      "county": "Orange County",
+      "lat": 33.821391,
+      "lng": -117.835602,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/demure-nails-spa-orange/",
+      "thumbnail": "thumbnails/demure-nails-spa-orange.jpg",
+      "qr": "qr/salons/demure-nails-spa-orange.svg",
+      "radius_meters": 400,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "demure"
+      ]
+    },
+    {
+      "slug": "nailicious-spa-orange",
+      "name": "Nailicious & Spa",
+      "address": "1856 N Tustin St, Orange, CA 92865",
+      "city": "Orange",
+      "county": "Orange County",
+      "lat": 33.81882,
+      "lng": -117.836023,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/nailicious-spa-orange/",
+      "thumbnail": "thumbnails/nailicious-spa-orange.jpg",
+      "qr": "qr/salons/nailicious-spa-orange.svg",
+      "radius_meters": 400,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "nailicious"
+      ]
+    },
+    {
+      "slug": "helios-nails-fullerton",
+      "name": "Helios Nails",
+      "address": "940 W Orangethorpe Ave, Fullerton, CA 92832",
+      "city": "Fullerton",
+      "county": "Orange County",
+      "lat": 33.859261,
+      "lng": -117.941033,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/helios-nails-fullerton/",
+      "thumbnail": "thumbnails/helios-nails-fullerton.jpg",
+      "qr": "qr/salons/helios-nails-fullerton.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "helios"
+      ]
+    },
+    {
+      "slug": "ms-nails-spa-fullerton",
+      "name": "MS Nails & Spa",
+      "address": "3010 N Brea Blvd, Fullerton, CA 92835",
+      "city": "Fullerton",
+      "county": "Orange County",
+      "lat": 33.906616,
+      "lng": -117.905772,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/ms-nails-spa-fullerton/",
+      "thumbnail": "thumbnails/ms-nails-spa-fullerton.jpg",
+      "qr": "qr/salons/ms-nails-spa-fullerton.svg",
+      "radius_meters": 500,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "ms-nails"
+      ]
+    },
+    {
+      "slug": "bellavie-nail-lounge-nb",
+      "name": "Bellavie Nail Lounge",
+      "address": "3601 Jamboree Rd #11, Newport Beach, CA 92660",
+      "city": "Newport Beach",
+      "county": "Orange County",
+      "lat": 33.654358,
+      "lng": -117.866242,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/bellavie-nail-lounge-nb/",
+      "thumbnail": "thumbnails/bellavie-nail-lounge-nb.jpg",
+      "qr": "qr/salons/bellavie-nail-lounge-nb.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "bellavie"
+      ]
+    },
+    {
+      "slug": "nata-nails-nb",
+      "name": "Nata Nails",
+      "address": "4701 Von Karman Ave, Suite 200A, Newport Beach, CA 92660",
+      "city": "Newport Beach",
+      "county": "Orange County",
+      "lat": 33.669257,
+      "lng": -117.860474,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/nata-nails-nb/",
+      "thumbnail": "thumbnails/nata-nails-nb.jpg",
+      "qr": "qr/salons/nata-nails-nb.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "nata"
+      ]
+    },
+    {
+      "slug": "modern-nails-studio-laguna",
+      "name": "Modern Nails Studio",
+      "address": "303 Broadway St #109, Laguna Beach, CA 92651",
+      "city": "Laguna Beach",
+      "county": "Orange County",
+      "lat": 33.544358,
+      "lng": -117.783566,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/modern-nails-studio-laguna/",
+      "thumbnail": "thumbnails/modern-nails-studio-laguna.jpg",
+      "qr": "qr/salons/modern-nails-studio-laguna.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "modern-nails-studio",
+        "modern-nails"
+      ]
+    },
+    {
+      "slug": "ocean-nailbar-laguna",
+      "name": "Ocean NailBar",
+      "address": "1100 S Coast Hwy, Suite 112, Laguna Beach, CA 92651",
+      "city": "Laguna Beach",
+      "county": "Orange County",
+      "lat": 33.533852,
+      "lng": -117.776451,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/ocean-nailbar-laguna/",
+      "thumbnail": "thumbnails/ocean-nailbar-laguna.jpg",
+      "qr": "qr/salons/ocean-nailbar-laguna.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "ocean-nailbar",
+        "ocean"
+      ]
+    },
+    {
+      "slug": "green-nail-bar-mv",
+      "name": "Green Nail Bar",
+      "address": "22922 Los Alisos Blvd #R, Mission Viejo, CA 92691",
+      "city": "Mission Viejo",
+      "county": "Orange County",
+      "lat": 33.628889,
+      "lng": -117.664112,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/green-nail-bar-mv/",
+      "thumbnail": "thumbnails/green-nail-bar-mv.jpg",
+      "qr": "qr/salons/green-nail-bar-mv.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "green-nail-bar"
+      ]
+    },
+    {
+      "slug": "pink-polly-nail-bar-mv",
+      "name": "Pink Polly Nail Bar",
+      "address": "25108 Marguerite Pkwy, Unit C, Mission Viejo, CA 92692",
+      "city": "Mission Viejo",
+      "county": "Orange County",
+      "lat": 33.596723,
+      "lng": -117.656389,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/pink-polly-nail-bar-mv/",
+      "thumbnail": "thumbnails/pink-polly-nail-bar-mv.jpg",
+      "qr": "qr/salons/pink-polly-nail-bar-mv.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "pink-polly"
+      ]
+    },
+    {
+      "slug": "trae-gloss-nail-spa-lf",
+      "name": "Trae'Gloss Nail Spa",
+      "address": "24531 Trabuco Rd, Ste D, Lake Forest, CA 92630",
+      "city": "Lake Forest",
+      "county": "Orange County",
+      "lat": 33.655679,
+      "lng": -117.701642,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/trae-gloss-nail-spa-lf/",
+      "thumbnail": "thumbnails/trae-gloss-nail-spa-lf.jpg",
+      "qr": "qr/salons/trae-gloss-nail-spa-lf.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "trae-gloss",
+        "traegloss"
+      ]
+    },
+    {
+      "slug": "herbal-nails-spa-yorba-linda",
+      "name": "Herbal Nails & Spa",
+      "address": "4957 Yorba Ranch Rd, Ste A & B, Yorba Linda, CA 92887",
+      "city": "Yorba Linda",
+      "county": "Orange County",
+      "lat": 33.889421,
+      "lng": -117.764449,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/herbal-nails-spa-yorba-linda/",
+      "thumbnail": "thumbnails/herbal-nails-spa-yorba-linda.jpg",
+      "qr": "qr/salons/herbal-nails-spa-yorba-linda.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "herbal-nails",
+        "herbal"
+      ]
+    },
+    {
+      "slug": "glowz-nail-lounge-brea",
+      "name": "Glowz Nail Lounge",
+      "address": "2500 E Imperial Hwy, Ste 116, Brea, CA 92821",
+      "city": "Brea",
+      "county": "Orange County",
+      "lat": 33.910576,
+      "lng": -117.870638,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/glowz-nail-lounge-brea/",
+      "thumbnail": "thumbnails/glowz-nail-lounge-brea.jpg",
+      "qr": "qr/salons/glowz-nail-lounge-brea.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "glowz"
+      ]
+    },
+    {
+      "slug": "pixie-dust-nail-bar-brea",
+      "name": "Pixie Dust Nail Bar",
+      "address": "540 S Brea Blvd, Brea, CA 92821",
+      "city": "Brea",
+      "county": "Orange County",
+      "lat": 33.912421,
+      "lng": -117.902431,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/pixie-dust-nail-bar-brea/",
+      "thumbnail": "thumbnails/pixie-dust-nail-bar-brea.jpg",
+      "qr": "qr/salons/pixie-dust-nail-bar-brea.svg",
+      "radius_meters": 500,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "pixie-dust",
+        "pixie"
+      ]
+    },
+    {
+      "slug": "chill-nails-spa-cypress",
+      "name": "Chill Nails Spa",
+      "address": "6320 Lincoln Ave, Cypress, CA 90630",
+      "city": "Cypress",
+      "county": "Orange County",
+      "lat": 33.831666,
+      "lng": -118.022707,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/chill-nails-spa-cypress/",
+      "thumbnail": "thumbnails/chill-nails-spa-cypress.jpg",
+      "qr": "qr/salons/chill-nails-spa-cypress.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "chill-nails",
+        "chill"
+      ]
+    },
+    {
+      "slug": "fendy-nail-lounge-cypress",
+      "name": "Fendy Nail Lounge",
+      "address": "4053 Ball Rd, Cypress, CA 90630",
+      "city": "Cypress",
+      "county": "Orange County",
+      "lat": 33.817438,
+      "lng": -118.061905,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/fendy-nail-lounge-cypress/",
+      "thumbnail": "thumbnails/fendy-nail-lounge-cypress.jpg",
+      "qr": "qr/salons/fendy-nail-lounge-cypress.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "fendy"
+      ]
+    },
+    {
+      "slug": "rainbow-nails-buena-park",
+      "name": "Rainbow Nails",
+      "address": "8417 La Palma Ave, Buena Park, CA 90620",
+      "city": "Buena Park",
+      "county": "Orange County",
+      "lat": 33.846555,
+      "lng": -117.986834,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/rainbow-nails-buena-park/",
+      "thumbnail": "thumbnails/rainbow-nails-buena-park.jpg",
+      "qr": "qr/salons/rainbow-nails-buena-park.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "rainbow-nails",
+        "rainbow"
+      ]
+    },
+    {
+      "slug": "iris-nails-fountain-valley",
+      "name": "Iris Nails",
+      "address": "10954 Warner Ave, Fountain Valley, CA 92708",
+      "city": "Fountain Valley",
+      "county": "Orange County",
+      "lat": 33.716215,
+      "lng": -117.938258,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/iris-nails-fountain-valley/",
+      "thumbnail": "thumbnails/iris-nails-fountain-valley.jpg",
+      "qr": "qr/salons/iris-nails-fountain-valley.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "iris-nails",
+        "iris"
+      ]
+    },
+    {
+      "slug": "rex-nails-long-beach",
+      "name": "Rex Nails",
+      "address": "5738 E 2nd St, Long Beach, CA 90803",
+      "city": "Long Beach",
+      "county": "Los Angeles",
+      "lat": 33.756672,
+      "lng": -118.122264,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/rex-nails-long-beach/",
+      "thumbnail": "thumbnails/rex-nails-long-beach.jpg",
+      "qr": "qr/salons/rex-nails-long-beach.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "rex-nails",
+        "rex"
+      ]
+    },
+    {
+      "slug": "nailsneedlove-studio-long-beach",
+      "name": "NailsNeedLove Studio II",
+      "address": "421 W Broadway #200, Long Beach, CA 90802",
+      "city": "Long Beach",
+      "county": "Los Angeles",
+      "lat": 33.769469,
+      "lng": -118.196883,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/nailsneedlove-studio-long-beach/",
+      "thumbnail": "thumbnails/nailsneedlove-studio-long-beach.jpg",
+      "qr": "qr/salons/nailsneedlove-studio-long-beach.svg",
+      "radius_meters": 500,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "nailsneedlove"
+      ]
+    },
+    {
+      "slug": "phancy-nails-spa-long-beach",
+      "name": "Phancy Nails and Spa",
+      "address": "62 Elm Avenue, Long Beach, CA 90802",
+      "city": "Long Beach",
+      "county": "Los Angeles",
+      "lat": 33.767821,
+      "lng": -118.187564,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/phancy-nails-spa-long-beach/",
+      "thumbnail": "thumbnails/phancy-nails-spa-long-beach.jpg",
+      "qr": "qr/salons/phancy-nails-spa-long-beach.svg",
+      "radius_meters": 500,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "phancy"
+      ]
+    },
+    {
+      "slug": "love-nail-cerritos",
+      "name": "Love Nail Cerritos",
+      "address": "11455 South St, Cerritos, CA 90703",
+      "city": "Cerritos",
+      "county": "Los Angeles",
+      "lat": 33.858485,
+      "lng": -118.089605,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/love-nail-cerritos/",
+      "thumbnail": "thumbnails/love-nail-cerritos.jpg",
+      "qr": "qr/salons/love-nail-cerritos.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "love-nail"
+      ]
+    },
+    {
+      "slug": "the-nail-pro-lakewood",
+      "name": "The Nail Pro",
+      "address": "20139 Pioneer Blvd, Lakewood, CA 90715",
+      "city": "Lakewood",
+      "county": "Los Angeles",
+      "lat": 33.847438,
+      "lng": -118.082065,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/the-nail-pro-lakewood/",
+      "thumbnail": "thumbnails/the-nail-pro-lakewood.jpg",
+      "qr": "qr/salons/the-nail-pro-lakewood.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "the-nail-pro",
+        "nail-pro"
+      ]
+    },
+    {
+      "slug": "nailax-torrance",
+      "name": "NaiLAX",
+      "address": "3758 Sepulveda Blvd, Torrance, CA 90505",
+      "city": "Torrance",
+      "county": "Los Angeles",
+      "lat": 33.82532,
+      "lng": -118.349578,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/nailax-torrance/",
+      "thumbnail": "thumbnails/nailax-torrance.jpg",
+      "qr": "qr/salons/nailax-torrance.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "nailax"
+      ]
+    },
+    {
+      "slug": "precious-pearl-redondo",
+      "name": "Precious Pearl Nails & Spa",
+      "address": "541 N Pacific Coast Hwy, Ste C, Redondo Beach, CA 90277",
+      "city": "Redondo Beach",
+      "county": "Los Angeles",
+      "lat": 33.850726,
+      "lng": -118.389828,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/precious-pearl-redondo/",
+      "thumbnail": "thumbnails/precious-pearl-redondo.jpg",
+      "qr": "qr/salons/precious-pearl-redondo.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "precious-pearl"
+      ]
+    },
+    {
+      "slug": "blu-nail-lounge-hermosa",
+      "name": "B'Lu Nail Lounge",
+      "address": "1248 Hermosa Ave, Hermosa Beach, CA 90254",
+      "city": "Hermosa Beach",
+      "county": "Los Angeles",
+      "lat": 33.863112,
+      "lng": -118.400142,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/blu-nail-lounge-hermosa/",
+      "thumbnail": "thumbnails/blu-nail-lounge-hermosa.jpg",
+      "qr": "qr/salons/blu-nail-lounge-hermosa.svg",
+      "radius_meters": 300,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "blu",
+        "blu-nail-lounge"
+      ]
+    },
+    {
+      "slug": "bliss-nail-lounge-hermosa",
+      "name": "Bliss Nail Lounge",
+      "address": "1405 Hermosa Ave, Hermosa Beach, CA 90254",
+      "city": "Hermosa Beach",
+      "county": "Los Angeles",
+      "lat": 33.863862,
+      "lng": -118.400655,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/bliss-nail-lounge-hermosa/",
+      "thumbnail": "thumbnails/bliss-nail-lounge-hermosa.jpg",
+      "qr": "qr/salons/bliss-nail-lounge-hermosa.svg",
+      "radius_meters": 300,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "bliss"
+      ]
+    },
+    {
+      "slug": "nail-ink-spa-burbank",
+      "name": "Nail Ink and Spa",
+      "address": "3507 W Magnolia Blvd, Burbank, CA 91505",
+      "city": "Burbank",
+      "county": "Los Angeles",
+      "lat": 34.168557,
+      "lng": -118.345172,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/nail-ink-spa-burbank/",
+      "thumbnail": "thumbnails/nail-ink-spa-burbank.jpg",
+      "qr": "qr/salons/nail-ink-spa-burbank.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "nail-ink"
+      ]
+    },
+    {
+      "slug": "aura-nail-lab-santa-monica",
+      "name": "Aura Nail Lab",
+      "address": "1317 Santa Monica Blvd, Santa Monica, CA 90404",
+      "city": "Santa Monica",
+      "county": "Los Angeles",
+      "lat": 34.023542,
+      "lng": -118.486207,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/aura-nail-lab-santa-monica/",
+      "thumbnail": "thumbnails/aura-nail-lab-santa-monica.jpg",
+      "qr": "qr/salons/aura-nail-lab-santa-monica.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "aura"
+      ]
+    },
+    {
+      "slug": "queen-b-nail-salon-weho",
+      "name": "Queen B Nail & Hair Salon",
+      "address": "8616 Sunset Blvd, Suite A, West Hollywood, CA 90069",
+      "city": "West Hollywood",
+      "county": "Los Angeles",
+      "lat": 34.09205,
+      "lng": -118.379546,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/queen-b-nail-salon-weho/",
+      "thumbnail": "thumbnails/queen-b-nail-salon-weho.jpg",
+      "qr": "qr/salons/queen-b-nail-salon-weho.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "queen-b",
+        "queen-b-nails"
+      ]
+    }
+  ]
+}
