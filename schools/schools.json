@@ -1075,6 +1075,48 @@
       "added_at": "2026-12-12",
       "has_pta_website": false,
       "pta_website_url": ""
+    },
+    {
+      "slug": "warner-avenue-elementary",
+      "name": "Warner Avenue Foundation (WAVE)",
+      "school": "Warner Avenue Elementary",
+      "type": "booster",
+      "address": "615 Holmby Ave, Los Angeles, CA 90024",
+      "city": "Los Angeles",
+      "lat": 34.070114,
+      "lng": -118.433872,
+      "demo_url": "https://clover-booster-demo.onrender.com/preview/warner/",
+      "thumbnail": "thumbnails/warner-avenue-elementary.jpg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "warner",
+        "wave",
+        "warner-elementary"
+      ],
+      "has_pta_website": true,
+      "pta_website_url": "https://warnerfundraising.org/"
+    },
+    {
+      "slug": "wonderland-avenue-elementary",
+      "name": "Friends of Wonderland",
+      "school": "Wonderland Avenue Elementary",
+      "type": "booster",
+      "address": "8510 Wonderland Ave, Los Angeles, CA 90046",
+      "city": "Los Angeles",
+      "lat": 34.114239,
+      "lng": -118.379372,
+      "demo_url": "https://clover-booster-demo.onrender.com/preview/wonderland/",
+      "thumbnail": "thumbnails/wonderland-avenue-elementary.jpg",
+      "radius_meters": 800,
+      "added_at": "2026-12-12",
+      "aliases": [
+        "wonderland",
+        "fow",
+        "wonderland-elementary"
+      ],
+      "has_pta_website": true,
+      "pta_website_url": "https://wonderlandschool.networkforgood.com/"
     }
   ]
 }
