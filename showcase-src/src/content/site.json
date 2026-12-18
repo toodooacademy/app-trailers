@@ -208,6 +208,30 @@
       "views": []
     },
     {
+      "id": "kylele",
+      "name": "Kyle Le",
+      "platform": "web",
+      "frame": "browser",
+      "category": "business",
+      "categoryLabel": "Business",
+      "summary": "A mission and support platform for a storyteller who reunites long-lost families.",
+      "details": "Supporters can back one project slice, bundle several projects in one support cart, or back the whole mission monthly or one time. Investors can request a deck and intro. A Studio Admin tracks projects, supporters, investor leads, and content.",
+      "url": "agency-landing-preview.onrender.com",
+      "liveUrl": "https://agency-landing-preview.onrender.com/demos/kylele/",
+      "accent": "#0f766e",
+      "thumbnail": "clients/kylele.jpg",
+      "featured": false,
+      "heroFeatured": false,
+      "kind": "client",
+      "visible": true,
+      "order": 5,
+      "note": "PIN protected",
+      "views": [
+        { "label": "Site", "url": "https://agency-landing-preview.onrender.com/demos/kylele/" },
+        { "label": "Studio Admin", "url": "https://agency-landing-preview.onrender.com/demos/kylele/admin/" }
+      ]
+    },
+    {
       "id": "robinson",
       "name": "Robinson Pharma",
       "platform": "web",
@@ -224,7 +248,7 @@
       "heroFeatured": false,
       "kind": "client",
       "visible": true,
-      "order": 5,
+      "order": 6,
       "note": "Concept",
       "views": []
     },
@@ -245,7 +269,7 @@
       "heroFeatured": false,
       "kind": "client",
       "visible": true,
-      "order": 6,
+      "order": 7,
       "note": "",
       "views": []
     },
@@ -266,7 +290,7 @@
       "heroFeatured": false,
       "kind": "client",
       "visible": true,
-      "order": 7,
+      "order": 8,
       "note": "",
       "views": []
     },
@@ -287,7 +311,7 @@
       "heroFeatured": false,
       "kind": "client",
       "visible": true,
-      "order": 8,
+      "order": 9,
       "note": "",
       "views": []
     },
@@ -308,7 +332,7 @@
       "heroFeatured": false,
       "kind": "client",
       "visible": true,
-      "order": 9,
+      "order": 10,
       "note": "",
       "views": []
     },
@@ -329,7 +353,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 10,
+      "order": 11,
       "note": "",
       "views": []
     },
@@ -350,7 +374,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 11,
+      "order": 12,
       "note": "",
       "views": []
     },
@@ -371,7 +395,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 12,
+      "order": 13,
       "note": "",
       "views": []
     },
@@ -392,7 +416,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 13,
+      "order": 14,
       "note": "",
       "views": []
     },
@@ -413,7 +437,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 14,
+      "order": 15,
       "note": "",
       "views": []
     },
@@ -434,7 +458,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 15,
+      "order": 16,
       "note": "",
       "views": []
     },
@@ -455,7 +479,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 16,
+      "order": 17,
       "note": "",
       "views": []
     },
@@ -476,7 +500,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 17,
+      "order": 18,
       "note": "",
       "views": []
     },
@@ -497,7 +521,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 18,
+      "order": 19,
       "note": "",
       "views": []
     },
@@ -518,7 +542,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 19,
+      "order": 20,
       "note": "",
       "views": []
     },
@@ -539,7 +563,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 20,
+      "order": 21,
       "note": "",
       "views": []
     },
@@ -560,7 +584,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 21,
+      "order": 22,
       "note": "",
       "views": []
     },
@@ -581,7 +605,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 22,
+      "order": 23,
       "note": "",
       "views": []
     },
@@ -602,7 +626,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 23,
+      "order": 24,
       "note": "",
       "views": []
     },
@@ -623,7 +647,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 24,
+      "order": 25,
       "note": "",
       "views": []
     },
@@ -644,7 +668,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 25,
+      "order": 26,
       "note": "",
       "views": []
     },
@@ -665,7 +689,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 26,
+      "order": 27,
       "note": "",
       "views": []
     },
@@ -686,7 +710,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 27,
+      "order": 28,
       "note": "",
       "views": []
     },
@@ -707,7 +731,7 @@
       "heroFeatured": false,
       "kind": "concept",
       "visible": true,
-      "order": 28,
+      "order": 29,
       "note": "",
       "views": []
     }
