@@ -230,10 +230,10 @@ export function Showcase() {
             aria-modal="true"
             aria-labelledby="demo-dialog-title"
             aria-describedby="demo-dialog-desc"
-            className="fixed inset-0 z-50"
+            className="fixed inset-0 z-[100]"
           >
             <motion.div
-              className="absolute inset-0 bg-[#0b0a08]/80"
+              className="absolute inset-0 bg-[#0b0a08]/95 backdrop-blur-md"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -244,7 +244,7 @@ export function Showcase() {
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="pointer-events-auto mb-3 flex items-center gap-2 text-[#1c1612]"
+                className="pointer-events-auto mb-3 flex items-center gap-2 text-[#f7f3ec]"
               >
                 <IconButton
                   label="Previous demo"
@@ -263,7 +263,7 @@ export function Showcase() {
                   <h2 id="demo-dialog-title" className="truncate font-serif text-xl sm:text-2xl">
                     {current.name}
                   </h2>
-                  <p id="demo-dialog-desc" className="truncate text-xs text-[#5c534c] sm:text-sm">
+                  <p id="demo-dialog-desc" className="truncate text-xs text-white/70 sm:text-sm">
                     {current.summary}. Arrow keys switch demos. Escape closes.
                   </p>
                 </div>

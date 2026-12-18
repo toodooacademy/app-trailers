@@ -11,11 +11,20 @@ export function DemoViewport({
   interactive: boolean;
 }) {
   const Screen = demo.Component;
-  const stage = (
+  const live = demo.kind === "client" && !!demo.liveUrl;
+  // Live client sites are responsive iframes: in the popup, render them at
+  // 1:1 so they fill the popup and use their own mobile/desktop layout.
+  const stage = interactive && live ? (
+    <div className="h-full w-full">
+      <DemoBoundary>
+        <Screen interactive={interactive} />
+      </DemoBoundary>
+    </div>
+  ) : (
     <ScaledStage
       width={demo.design.w}
       height={demo.design.h}
-      fit={interactive ? "contain" : "cover"}
+      fit={interactive ? "fill" : "cover"}
       interactive={interactive}
     >
       <DemoBoundary>
@@ -40,7 +49,7 @@ export function DemoViewport({
 
   return (
     <div className="@container flex h-full w-full items-center justify-center bg-[#171410]">
-      <div className="aspect-[390/844] h-[min(100cqh,calc(100cqw*844/390))] max-w-full">
+      <div className="aspect-[390/844] h-[min(100cqh,calc(100cqw*844/390))] max-h-full max-w-full">
         <PhoneFrame>{stage}</PhoneFrame>
       </div>
     </div>
