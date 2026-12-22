@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbfbfd" />
+  <title>Owner Portal · Diamond Nail Spa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbfbfd;
+      --bg-warm: #f6f2ed;
+      --surface: #ffffff;
+      --surface-soft: #faf7f4;
+      --ink: #1d1d1f;
+      --ink-soft: #5f5a55;
+      --ink-muted: #86807a;
+      --accent: #9b654e;
+      --accent-hover: #83523d;
+      --accent-soft: #f6eae3;
+      --accent-border: rgba(155, 101, 78, 0.24);
+      --green-bg: #edf8f2;
+      --green-ink: #1f6b43;
+      --amber-bg: #fef6e7;
+      --amber-ink: #8f5b10;
+      --red-bg: #fdf1ef;
+      --red-ink: #a83226;
+      --line: rgba(29, 29, 31, 0.08);
+      --radius: 22px;
+      --shadow-sm: 0 4px 18px rgba(29, 29, 31, 0.04);
+      --shadow-md: 0 18px 46px rgba(29, 29, 31, 0.07);
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a, input, select, textarea { touch-action: manipulation; }
+    input, select, textarea { font-size: 16px; font-family: inherit; }
+
+    .hidden { display: none !important; }
+
+    /* Normal-flow Light Sign-In View (iOS Safari safe — no fixed overlay, no overflow lock) */
+    .login-view {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 16px 28px;
+      background: radial-gradient(circle at 80% 10%, rgba(246, 234, 227, 0.72), transparent 46%), var(--bg);
+    }
+    .login-top {
+      width: min(440px, 100%);
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .back-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+    }
+    .login-card {
+      width: min(440px, 100%);
+      margin: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 30px 26px 26px;
+      box-shadow: var(--shadow-md);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand-gem {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #fbf4ef, #edd8cb);
+      border: 1px solid var(--accent-border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex: none;
+    }
+    .brand-row small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+    .brand-row h1 {
+      margin: 1px 0 0;
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 1.05;
+    }
+    .login-sub { margin: 0 0 20px; font-size: 14px; color: var(--ink-soft); }
+
+    .field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid rgba(29, 29, 31, 0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #fbfbfd;
+      color: var(--ink);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(155, 101, 78, 0.12);
+      background: #ffffff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, transform 0.14s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: #ffffff; color: var(--ink); border-color: var(--line); }
+    .btn-secondary:hover { border-color: rgba(29, 29, 31, 0.18); }
+    .btn-soft { background: var(--accent-soft); color: #6b4332; border-color: var(--accent-border); }
+    .btn-sm { padding: 7px 13px; font-size: 12.5px; }
+
+    /* Light Admin Shell */
+    .admin-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(251, 251, 253, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      width: min(1220px, 100% - 32px);
+      margin: 0 auto;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-title strong { font-family: var(--font-display); font-size: 23px; line-height: 1; }
+    .topbar-title span {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+    .workspace {
+      width: min(1220px, 100% - 32px);
+      margin: 20px auto 36px;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* Light Sidebar (desktop) / Horizontal Pills (mobile) */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 4px;
+      position: sticky;
+      top: 82px;
+    }
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 13px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.16s, color 0.16s;
+    }
+    .tab-btn:hover { background: var(--surface-soft); color: var(--ink); }
+    .tab-btn.active { background: var(--accent-soft); color: #6b4332; }
+    .count-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1ede8;
+      color: var(--ink-soft);
+    }
+    .tab-btn.active .count-badge { background: #ffffff; color: var(--accent); }
+
+    .panel { display: grid; gap: 18px; min-width: 0; }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 32px;
+      line-height: 1.08;
+    }
+    .panel-head p { margin: 2px 0 0; font-size: 14px; color: var(--ink-soft); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); }
+    .kpi-val { font-size: 30px; font-weight: 700; line-height: 1.15; margin: 6px 0 4px; color: var(--ink); }
+    .kpi-sub { font-size: 12px; color: var(--ink-soft); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h3 { margin: 0 0 12px; font-size: 17px; font-weight: 700; }
+
+    .item-list { display: grid; gap: 10px; }
+    .item-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+    .item-main { min-width: 0; flex: 1 1 240px; }
+    .item-main strong { display: block; font-size: 15px; color: var(--ink); }
+    .item-main span { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+    .item-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+    .tag-green { background: var(--green-bg); color: var(--green-ink); }
+    .tag-amber { background: var(--amber-bg); color: var(--amber-ink); }
+    .tag-red { background: var(--red-bg); color: var(--red-ink); }
+    .tag-neutral { background: #efece8; color: var(--ink-soft); }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--ink-muted);
+      font-size: 14px;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      border: 1px dashed rgba(29, 29, 31, 0.14);
+    }
+
+    .edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .service-edit-row {
+      display: grid;
+      grid-template-columns: 1.4fr 0.7fr 0.7fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border-radius: 15px;
+      border: 1px solid var(--line);
+    }
+    .service-edit-row input {
+      border: 1px solid rgba(29, 29, 31, 0.12);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #ffffff;
+      width: 100%;
+    }
+    .hours-edit-row {
+      display: grid;
+      grid-template-columns: 120px auto 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--surface-soft);
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+    .hours-edit-row input[type="text"] {
+      border: 1px solid rgba(29, 29, 31, 0.12);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #ffffff;
+      width: 100%;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--accent-border);
+      box-shadow: var(--shadow-md);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: opacity 0.22s, transform 0.22s;
+      z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .admin-footer {
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+      padding: 18px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .admin-footer-inner {
+      width: min(1220px, 100% - 32px);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+      .sidebar {
+        position: static;
+        display: flex;
+        overflow-x: auto;
+        padding: 8px;
+        gap: 6px;
+        scrollbar-width: none;
+      }
+      .sidebar::-webkit-scrollbar { display: none; }
+      .tab-btn { width: auto; flex: none; padding: 9px 13px; white-space: nowrap; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .edit-grid { grid-template-columns: 1fr; }
+      .service-edit-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .topbar-title span { display: none; }
+      .hours-edit-row { grid-template-columns: 90px auto 1fr; gap: 8px; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Normal-flow Sign-In View (No fixed overlay, no body overflow lock) -->
+  <div id="loginView" class="login-view">
+    <div class="login-top">
+      <a href="../" class="back-link">← Back to Storefront</a>
+      <span style="font-size:12px;font-weight:600;color:var(--ink-muted);">Hawthorne, CA</span>
+    </div>
+
+    <main class="login-card">
+      <div class="brand-row">
+        <span class="brand-gem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/></svg>
+        </span>
+        <div>
+          <small>Owner Portal</small>
+          <h1>Diamond Nail Spa</h1>
+        </div>
+      </div>
+      <p class="login-sub">Manage bookings, recover dropped appointments, view leads &amp; visitor activity, and edit your live salon menu.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">Owner Email</label>
+          <input id="loginEmail" type="email" value="owner@diamondnailspa.com" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="loginPin">Access PIN</label>
+          <input id="loginPin" type="password" value="2851" inputmode="numeric" autocomplete="current-password" required />
+        </div>
+        <div id="loginErr" style="display:none;color:var(--red-ink);font-size:13px;font-weight:600;margin-bottom:10px;" role="alert"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Owner Portal</button>
+      </form>
+    </main>
+
+    <footer style="text-align:center;margin-top:20px;font-size:13px;color:var(--ink-muted);">
+      <button type="button" class="acredit">
+        <span class="tc-mark" aria-hidden="true">TOP</span>
+        <span>Website by TOP Consulting</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Dashboard View (Mounted & shown only after sign-in) -->
+  <div id="adminShell" class="admin-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-title">
+          <strong>Diamond Nail Spa</strong>
+          <span>Owner Portal</span>
+        </div>
+        <div class="topbar-actions">
+          <a href="../" class="btn btn-secondary btn-sm">View Live Site</a>
+          <button type="button" id="signOutBtn" class="btn btn-soft btn-sm">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <nav class="sidebar" id="sidebarNav" aria-label="Admin sections">
+        <button type="button" class="tab-btn active" data-tab="overview"><span>Overview</span></button>
+        <button type="button" class="tab-btn" data-tab="appointments"><span>Appointments</span><span class="count-badge" id="badgeApt">0</span></button>
+        <button type="button" class="tab-btn" data-tab="dropped"><span>Dropped Bookings</span><span class="count-badge" id="badgeDrop">0</span></button>
+        <button type="button" class="tab-btn" data-tab="leads"><span>Leads</span><span class="count-badge" id="badgeLeads">0</span></button>
+        <button type="button" class="tab-btn" data-tab="visitors"><span>Visitors</span><span class="count-badge" id="badgeVisits">0</span></button>
+        <button type="button" class="tab-btn" data-tab="services"><span>Services &amp; Promo</span></button>
+        <button type="button" class="tab-btn" data-tab="hours"><span>Hours &amp; Info</span></button>
+      </nav>
+
+      <main class="panel" id="tabContent"></main>
+    </div>
+
+    <footer class="admin-footer">
+      <div class="admin-footer-inner">
+        <span>Diamond Nail Spa · 2851 W 120th St, Suite F, Hawthorne, CA 90250</span>
+        <button type="button" class="acredit">
+          <span class="tc-mark" aria-hidden="true">TOP</span>
+          <span>Website by TOP Consulting</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/store.js"></script>
+  <script src="../assets/top-credit.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var S = window.DNS_STORE;
+      var SESSION_KEY = 'dns_admin_signed_in_v1';
+      var currentTab = 'overview';
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function fmtTime(ts) {
+        if (!ts) return '';
+        var d = new Date(ts);
+        return d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      }
+
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+      }
+
+      function updateBadges() {
+        var apts = S.getAppointments().filter(function (a) { return a.status !== 'cancelled'; });
+        var drops = S.getDroppedBookings().filter(function (d) { return d.status === 'open'; });
+        var leads = S.getLeads().filter(function (l) { return l.status === 'new'; });
+        var visits = S.getVisits();
+        document.getElementById('badgeApt').textContent = apts.length;
+        document.getElementById('badgeDrop').textContent = drops.length;
+        document.getElementById('badgeLeads').textContent = leads.length;
+        document.getElementById('badgeVisits').textContent = visits.length;
+      }
+
+      function renderTab() {
+        updateBadges();
+        document.querySelectorAll('#sidebarNav .tab-btn').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.tab === currentTab);
+        });
+
+        var container = document.getElementById('tabContent');
+        if (currentTab === 'overview') renderOverview(container);
+        else if (currentTab === 'appointments') renderAppointments(container);
+        else if (currentTab === 'dropped') renderDropped(container);
+        else if (currentTab === 'leads') renderLeads(container);
+        else if (currentTab === 'visitors') renderVisitors(container);
+        else if (currentTab === 'services') renderServicesEditor(container);
+        else if (currentTab === 'hours') renderHoursEditor(container);
+      }
+
+      function renderOverview(el) {
+        var apts = S.getAppointments();
+        var activeApts = apts.filter(function (a) { return a.status === 'confirmed'; });
+        var drops = S.getDroppedBookings();
+        var openDrops = drops.filter(function (d) { return d.status === 'open'; });
+        var recoveredDrops = drops.filter(function (d) { return d.status === 'recovered'; });
+        var leads = S.getLeads();
+        var visits = S.getVisits();
+
+        el.innerHTML =
+          '<div class="panel-head"><div><h2>Salon Overview</h2><p>Live snapshot of bookings, recovered drop-offs, leads, and visitor activity.</p></div>' +
+          '<button type="button" class="btn btn-soft btn-sm" data-action="seed-preview">Load Sample Activity</button></div>' +
+          '<div class="kpi-grid">' +
+            '<div class="kpi-card"><div class="kpi-label">Upcoming Bookings</div><div class="kpi-val">' + activeApts.length + '</div><div class="kpi-sub">' + apts.length + ' total recorded</div></div>' +
+            '<div class="kpi-card"><div class="kpi-label">Dropped Bookings Caught</div><div class="kpi-val">' + openDrops.length + '</div><div class="kpi-sub">' + recoveredDrops.length + ' recovered</div></div>' +
+            '<div class="kpi-card"><div class="kpi-label">Website Leads</div><div class="kpi-val">' + leads.length + '</div><div class="kpi-sub">Inquiries &amp; callback requests</div></div>' +
+            '<div class="kpi-card"><div class="kpi-label">Tracked Visits</div><div class="kpi-val">' + visits.length + '</div><div class="kpi-sub">Storefront sessions</div></div>' +
+          '</div>' +
+          '<div class="card"><h3>Needs Attention</h3>' +
+            (openDrops.length ? '<div class="item-list">' + openDrops.slice(0, 3).map(function (d) {
+              return '<div class="item-row"><div class="item-main"><strong>Dropped Booking · ' + esc(d.serviceName) + '</strong>' +
+                '<span>' + esc(d.guestName || 'Guest left before name') + (d.guestPhone ? ' · ' + esc(d.guestPhone) : '') + ' · Step: ' + esc(d.stepReached) + ' · ' + fmtTime(d.updatedAt) + '</span></div>' +
+                '<div class="item-actions"><button type="button" class="btn btn-primary btn-sm" data-nav="dropped">Follow Up</button></div></div>';
+            }).join('') + '</div>' : '<div class="empty-state">No open dropped bookings right now. When a visitor starts booking on the storefront and closes before confirming, it appears here automatically.</div>') +
+          '</div>';
+      }
+
+      function renderAppointments(el) {
+        var apts = S.getAppointments();
+        el.innerHTML =
+          '<div class="panel-head"><div><h2>Appointments</h2><p>All guest reservations across devices (each guest only sees their own visit privately on their phone).</p></div></div>' +
+          '<div class="card">' +
+            (apts.length ? '<div class="item-list">' + apts.map(function (a) {
+              var tagClass = a.status === 'confirmed' ? 'tag-green' : (a.status === 'completed' ? 'tag-neutral' : 'tag-red');
+              return '<div class="item-row"><div class="item-main">' +
+                '<strong>' + esc(a.guestName) + ' · ' + esc(a.serviceName) + '</strong>' +
+                '<span>' + esc(a.date) + ' at ' + esc(a.time) + ' · ' + esc(a.guestPhone) + (a.notes ? ' · "' + esc(a.notes) + '"' : '') + '</span>' +
+              '</div><div class="item-actions">' +
+                '<span class="status-tag ' + tagClass + '">' + esc(a.status) + '</span>' +
+                (a.guestPhone ? '<a class="btn btn-secondary btn-sm" href="tel:' + esc(a.guestPhone.replace(/D/g, '')) + '">Call</a>' : '') +
+                (a.status === 'confirmed' ? '<button type="button" class="btn btn-soft btn-sm" data-apt-status="completed" data-id="' + esc(a.id) + '">Complete</button>' : '') +
+                (a.status !== 'cancelled' ? '<button type="button" class="btn btn-secondary btn-sm" data-apt-status="cancelled" data-id="' + esc(a.id) + '">Cancel</button>' : '') +
+              '</div></div>';
+            }).join('') + '</div>' : '<div class="empty-state">No appointments yet. Book a visit on the storefront to see it appear here live.</div>') +
+          '</div>';
+      }
+
+      function renderDropped(el) {
+        var drops = S.getDroppedBookings();
+        el.innerHTML =
+          '<div class="panel-head"><div><h2>Dropped Bookings Recovery</h2><p>Automatically catches visitors who start booking and exit before confirming so you can follow up and win the visit back.</p></div></div>' +
+          '<div class="card">' +
+            (drops.length ? '<div class="item-list">' + drops.map(function (d) {
+              var tagClass = d.status === 'open' ? 'tag-amber' : (d.status === 'recovered' ? 'tag-green' : 'tag-neutral');
+              var digits = String(d.guestPhone || '').replace(/D/g, '');
+              var smsBody = encodeURIComponent('Hi' + (d.guestName ? ' ' + d.guestName.split(' ')[0] : '') + ', this is Diamond Nail Spa on W 120th St! Saw you were looking at ' + d.serviceName + ' — would you like us to hold a chair for you?');
+              return '<div class="item-row"><div class="item-main">' +
+                '<strong>' + esc(d.serviceName) + (d.guestName ? ' · ' + esc(d.guestName) : ' · Anonymous Visitor') + '</strong>' +
+                '<span>Step reached: ' + esc(d.stepReached) + (d.date ? ' · ' + esc(d.date) + ' ' + esc(d.time) : '') + (d.guestPhone ? ' · ' + esc(d.guestPhone) : '') + ' · ' + fmtTime(d.updatedAt) + '</span>' +
+              '</div><div class="item-actions">' +
+                '<span class="status-tag ' + tagClass + '">' + esc(d.status) + '</span>' +
+                (digits ? '<a class="btn btn-secondary btn-sm" href="sms:' + digits + '&body=' + smsBody + '">Text Follow-Up</a>' : '') +
+                (digits ? '<a class="btn btn-secondary btn-sm" href="tel:' + digits + '">Call</a>' : '') +
+                (d.status === 'open' ? '<button type="button" class="btn btn-primary btn-sm" data-drop-status="recovered" data-id="' + esc(d.id) + '">Mark Recovered</button>' : '') +
+                (d.status === 'open' ? '<button type="button" class="btn btn-soft btn-sm" data-drop-status="dismissed" data-id="' + esc(d.id) + '">Dismiss</button>' : '') +
+              '</div></div>';
+            }).join('') + '</div>' : '<div class="empty-state">No dropped bookings recorded yet. Try opening the booking form on the storefront, picking a treatment, and closing it without submitting.</div>') +
+          '</div>';
+      }
+
+      function renderLeads(el) {
+        var leads = S.getLeads();
+        el.innerHTML =
+          '<div class="panel-head"><div><h2>Lead Capture</h2><p>Direct inquiries, group visit requests, and VIP text sign-ups from your website.</p></div></div>' +
+          '<div class="card">' +
+            (leads.length ? '<div class="item-list">' + leads.map(function (l) {
+              var tagClass = l.status === 'new' ? 'tag-amber' : (l.status === 'booked' ? 'tag-green' : 'tag-neutral');
+              return '<div class="item-row"><div class="item-main">' +
+                '<strong>' + esc(l.name) + ' · ' + esc(l.interest) + '</strong>' +
+                '<span>' + esc(l.phone) + (l.notes ? ' · "' + esc(l.notes) + '"' : '') + ' · ' + fmtTime(l.createdAt) + '</span>' +
+              '</div><div class="item-actions">' +
+                '<span class="status-tag ' + tagClass + '">' + esc(l.status) + '</span>' +
+                '<a class="btn btn-secondary btn-sm" href="tel:' + esc(String(l.phone || '').replace(/D/g, '')) + '">Call</a>' +
+                (l.status === 'new' ? '<button type="button" class="btn btn-soft btn-sm" data-lead-status="contacted" data-id="' + esc(l.id) + '">Mark Contacted</button>' : '') +
+                (l.status !== 'booked' ? '<button type="button" class="btn btn-primary btn-sm" data-lead-status="booked" data-id="' + esc(l.id) + '">Mark Booked</button>' : '') +
+              '</div></div>';
+            }).join('') + '</div>' : '<div class="empty-state">No leads submitted yet. Messages sent from the storefront contact form appear here immediately.</div>') +
+          '</div>';
+      }
+
+      function renderVisitors(el) {
+        var visits = S.getVisits();
+        var mobileCount = visits.filter(function (v) { return v.device === 'Mobile'; }).length;
+        var mobilePct = visits.length ? Math.round((mobileCount / visits.length) * 100) : 0;
+        el.innerHTML =
+          '<div class="panel-head"><div><h2>Visitor Tracking</h2><p>Real-time view of storefront visits, device mix, and booking funnel actions.</p></div></div>' +
+          '<div class="kpi-grid">' +
+            '<div class="kpi-card"><div class="kpi-label">Total Sessions</div><div class="kpi-val">' + visits.length + '</div><div class="kpi-sub">Recorded visits</div></div>' +
+            '<div class="kpi-card"><div class="kpi-label">Mobile Visitors</div><div class="kpi-val">' + mobilePct + '%</div><div class="kpi-sub">' + mobileCount + ' on phones</div></div>' +
+            '<div class="kpi-card"><div class="kpi-label">Booking Opens</div><div class="kpi-val">' + visits.filter(function (v) { return (v.events || []).some(function (ev) { return ev.indexOf('opened_booking') === 0; }); }).length + '</div><div class="kpi-sub">Opened reservation modal</div></div>' +
+            '<div class="kpi-card"><div class="kpi-label">Menu Explorers</div><div class="kpi-val">' + visits.filter(function (v) { return (v.events || []).indexOf('viewed_menu') >= 0; }).length + '</div><div class="kpi-sub">Filtered service menu</div></div>' +
+          '</div>' +
+          '<div class="card"><h3>Recent Visitor Sessions</h3>' +
+            (visits.length ? '<div class="item-list">' + visits.slice(0, 20).map(function (v) {
+              return '<div class="item-row"><div class="item-main">' +
+                '<strong>' + esc(v.device) + ' Visitor (' + esc(v.viewport) + ') · ' + esc(v.referrer) + '</strong>' +
+                '<span>Actions: ' + esc((v.events || ['page_view']).join(' → ')) + '</span>' +
+              '</div><div class="item-actions"><span class="status-tag tag-neutral">' + fmtTime(v.createdAt) + '</span></div></div>';
+            }).join('') + '</div>' : '<div class="empty-state">No visits tracked yet.</div>') +
+          '</div>';
+      }
+
+      function renderServicesEditor(el) {
+        var cfg = S.getSettings();
+        var services = S.getServices();
+        el.innerHTML =
+          '<div class="panel-head"><div><h2>Services &amp; Promo Banner</h2><p>Edit prices, durations, or your storefront announcement bar — changes go live immediately.</p></div></div>' +
+          '<div class="card"><h3>Top Announcement Bar</h3>' +
+            '<div class="field"><label><input type="checkbox" id="edPromoOn" ' + (cfg.promoEnabled ? 'checked' : '') + ' style="width:auto;margin-right:8px;" />Show announcement bar on storefront</label></div>' +
+            '<div class="field"><label for="edPromoText">Banner Message</label><input id="edPromoText" type="text" value="' + esc(cfg.promoText) + '" /></div>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="savePromoBtn">Save Banner</button>' +
+          '</div>' +
+          '<div class="card"><h3>Service Menu &amp; Pricing</h3>' +
+            '<p style="margin:-6px 0 14px;font-size:13.5px;color:var(--ink-soft);">Leave price blank to show "In-salon menu", or type a price (e.g. $45) to display it on the storefront.</p>' +
+            '<div class="item-list" id="svcEditList">' + services.map(function (s, idx) {
+              return '<div class="service-edit-row" data-idx="' + idx + '">' +
+                '<input type="text" class="sv-name" value="' + esc(s.name) + '" aria-label="Service name" />' +
+                '<input type="text" class="sv-dur" value="' + esc(s.duration) + '" aria-label="Duration" placeholder="40 min" />' +
+                '<input type="text" class="sv-price" value="' + esc(s.price || '') + '" aria-label="Price" placeholder="Optional $" />' +
+                '<label style="font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:5px;white-space:nowrap;"><input type="checkbox" class="sv-active" ' + (s.active !== false ? 'checked' : '') + ' style="width:auto;" />Live</label>' +
+              '</div>';
+            }).join('') + '</div>' +
+            '<div style="margin-top:14px;"><button type="button" class="btn btn-primary" id="saveServicesBtn">Save Menu Changes</button></div>' +
+          '</div>';
+      }
+
+      function renderHoursEditor(el) {
+        var cfg = S.getSettings();
+        el.innerHTML =
+          '<div class="panel-head"><div><h2>Hours &amp; Salon Info</h2><p>Update your phone number, address, or daily opening hours anytime.</p></div></div>' +
+          '<div class="card"><h3>Business Profile</h3>' +
+            '<div class="edit-grid">' +
+              '<div class="field"><label for="edName">Salon Name</label><input id="edName" type="text" value="' + esc(cfg.name) + '" /></div>' +
+              '<div class="field"><label for="edPhone">Phone Number</label><input id="edPhone" type="tel" value="' + esc(cfg.phone) + '" /></div>' +
+            '</div>' +
+            '<div class="field"><label for="edAddr">Street Address</label><input id="edAddr" type="text" value="' + esc(cfg.address) + '" /></div>' +
+            '<div class="field"><label for="edTagline">Hero Tagline</label><input id="edTagline" type="text" value="' + esc(cfg.tagline) + '" /></div>' +
+          '</div>' +
+          '<div class="card"><h3>Weekly Hours</h3>' +
+            '<div class="item-list" id="hoursEditList">' + cfg.hours.map(function (h, idx) {
+              return '<div class="hours-edit-row" data-idx="' + idx + '">' +
+                '<strong style="font-size:14px;">' + esc(h.day) + '</strong>' +
+                '<label style="font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;"><input type="checkbox" class="hr-open" ' + (h.open ? 'checked' : '') + ' style="width:auto;" />Open</label>' +
+                '<input type="text" class="hr-text" value="' + esc(h.hours) + '" aria-label="' + esc(h.day) + ' hours" />' +
+              '</div>';
+            }).join('') + '</div>' +
+            '<div style="margin-top:16px;"><button type="button" class="btn btn-primary" id="saveInfoBtn">Save Salon Info &amp; Hours</button></div>' +
+          '</div>';
+      }
+
+      // Sign-in handling (normal document flow)
+      function enterDashboard() {
+        sessionStorage.setItem(SESSION_KEY, '1');
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('adminShell').classList.remove('hidden');
+        renderTab();
+        if (window.TOP_CREDIT && window.TOP_CREDIT.wire) window.TOP_CREDIT.wire();
+      }
+
+      function exitDashboard() {
+        sessionStorage.removeItem(SESSION_KEY);
+        document.getElementById('adminShell').classList.add('hidden');
+        document.getElementById('loginView').classList.remove('hidden');
+      }
+
+      document.getElementById('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var pin = document.getElementById('loginPin').value.trim();
+        var err = document.getElementById('loginErr');
+        if (pin !== '2851' && pin.length < 4) {
+          err.textContent = 'Enter owner PIN (2851).';
+          err.style.display = 'block';
+          return;
+        }
+        err.style.display = 'none';
+        enterDashboard();
+      });
+
+      document.getElementById('signOutBtn').addEventListener('click', exitDashboard);
+
+      document.getElementById('sidebarNav').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-tab]');
+        if (!btn) return;
+        currentTab = btn.dataset.tab;
+        renderTab();
+      });
+
+      document.getElementById('tabContent').addEventListener('click', function (e) {
+        var navBtn = e.target.closest('[data-nav]');
+        if (navBtn) { currentTab = navBtn.dataset.nav; renderTab(); return; }
+
+        var aptBtn = e.target.closest('[data-apt-status]');
+        if (aptBtn) {
+          S.updateAppointmentStatus(aptBtn.dataset.id, aptBtn.dataset.aptStatus);
+          showToast('Appointment updated');
+          renderTab();
+          return;
+        }
+
+        var dropBtn = e.target.closest('[data-drop-status]');
+        if (dropBtn) {
+          S.markDroppedStatus(dropBtn.dataset.id, dropBtn.dataset.dropStatus);
+          showToast('Dropped booking updated');
+          renderTab();
+          return;
+        }
+
+        var leadBtn = e.target.closest('[data-lead-status]');
+        if (leadBtn) {
+          S.updateLeadStatus(leadBtn.dataset.id, leadBtn.dataset.leadStatus);
+          showToast('Lead status updated');
+          renderTab();
+          return;
+        }
+
+        var seedBtn = e.target.closest('[data-action="seed-preview"]');
+        if (seedBtn) {
+          S.upsertDroppedBooking({
+            id: 'drp_preview_' + Date.now().toString(36),
+            serviceName: 'Diamond Organic Spa Pedicure',
+            date: new Date().toISOString().slice(0, 10),
+            time: '2:00 PM',
+            guestName: 'Preview Guest',
+            guestPhone: '(310) 555-0148',
+            stepReached: 'Entered phone number',
+            status: 'open'
+          });
+          S.createLead({
+            name: 'Preview Inquiry',
+            phone: '(310) 555-0182',
+            interest: 'Group or Bridal Party',
+            notes: 'Looking for 4 gel manicures this Saturday morning.'
+          });
+          showToast('Sample preview activity added');
+          renderTab();
+          return;
+        }
+
+        if (e.target.id === 'savePromoBtn') {
+          var cfg = S.getSettings();
+          cfg.promoEnabled = document.getElementById('edPromoOn').checked;
+          cfg.promoText = document.getElementById('edPromoText').value.trim();
+          S.saveSettings(cfg);
+          showToast('Announcement banner saved');
+          return;
+        }
+
+        if (e.target.id === 'saveServicesBtn') {
+          var svcs = S.getServices();
+          document.querySelectorAll('#svcEditList .service-edit-row').forEach(function (row) {
+            var idx = Number(row.dataset.idx);
+            if (!svcs[idx]) return;
+            svcs[idx].name = row.querySelector('.sv-name').value.trim() || svcs[idx].name;
+            svcs[idx].duration = row.querySelector('.sv-dur').value.trim() || svcs[idx].duration;
+            svcs[idx].price = row.querySelector('.sv-price').value.trim();
+            svcs[idx].active = row.querySelector('.sv-active').checked;
+          });
+          S.saveServices(svcs);
+          showToast('Service menu updated live');
+          return;
+        }
+
+        if (e.target.id === 'saveInfoBtn') {
+          var c = S.getSettings();
+          c.name = document.getElementById('edName').value.trim() || c.name;
+          c.phone = document.getElementById('edPhone').value.trim() || c.phone;
+          c.address = document.getElementById('edAddr').value.trim() || c.address;
+          c.tagline = document.getElementById('edTagline').value.trim() || c.tagline;
+          document.querySelectorAll('#hoursEditList .hours-edit-row').forEach(function (row) {
+            var idx = Number(row.dataset.idx);
+            if (!c.hours[idx]) return;
+            c.hours[idx].open = row.querySelector('.hr-open').checked;
+            c.hours[idx].hours = row.querySelector('.hr-text').value.trim() || c.hours[idx].hours;
+          });
+          S.saveSettings(c);
+          showToast('Salon info & hours saved live');
+          return;
+        }
+      });
+
+      if (sessionStorage.getItem(SESSION_KEY) === '1') {
+        enterDashboard();
+      }
+    })();
+  </script>
+</body>
+</html>

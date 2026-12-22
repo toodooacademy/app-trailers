@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbfbfd" />
+  <title>Diamond Nail Spa · Hawthorne, CA</title>
+  <meta name="description" content="Diamond Nail Spa on W 120th St in Hawthorne, CA. Signature gel manicures, organic spa pedicures, enhancements, and gentle waxing. Walk-ins welcome daily." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbfbfd;
+      --bg-warm: #f6f2ed;
+      --surface: #ffffff;
+      --surface-soft: #faf7f4;
+      --ink: #1d1d1f;
+      --ink-soft: #5f5a55;
+      --ink-muted: #86807a;
+      --accent: #9b654e;
+      --accent-hover: #83523d;
+      --accent-soft: #f6eae3;
+      --accent-border: rgba(155, 101, 78, 0.22);
+      --line: rgba(29, 29, 31, 0.08);
+      --radius: 24px;
+      --radius-sm: 16px;
+      --shadow-sm: 0 4px 20px rgba(29, 29, 31, 0.04);
+      --shadow-md: 0 18px 48px rgba(29, 29, 31, 0.07);
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, a, input, select, textarea { touch-action: manipulation; }
+    input, select, textarea { font-size: 16px; font-family: inherit; }
+
+    .container { width: min(1140px, 100% - 36px); margin: 0 auto; }
+
+    /* Announcement bar */
+    .promo-bar {
+      background: var(--accent-soft);
+      color: #6b4332;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      padding: 9px 16px;
+      border-bottom: 1px solid var(--accent-border);
+      letter-spacing: 0.01em;
+    }
+    .promo-bar.hidden { display: none; }
+
+    /* Light Frosted Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 251, 253, 0.84);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .brand-gem {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #fbf4ef, #edd8cb);
+      border: 1px solid var(--accent-border);
+      display: grid;
+      place-items: center;
+      flex: none;
+      color: var(--accent);
+    }
+    .brand-text strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.16s, border-color 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(155, 101, 78, 0.22);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover { border-color: rgba(29, 29, 31, 0.18); background: #fdfcfb; }
+    .btn-soft {
+      background: var(--accent-soft);
+      color: #6b4332;
+      border-color: var(--accent-border);
+    }
+    .btn-soft:hover { background: #f1dfd5; }
+    .btn-sm { padding: 9px 16px; font-size: 13px; }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 36px;
+      background: radial-gradient(circle at 82% 10%, rgba(246, 234, 227, 0.7), transparent 46%), var(--bg);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2f9e66;
+      box-shadow: 0 0 0 4px rgba(47, 158, 102, 0.16);
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-display);
+      font-size: clamp(42px, 5.6vw, 66px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); font-weight: 500; }
+    .hero-lead {
+      margin: 0 0 26px;
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 48ch;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .hero-visual {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      background: var(--bg-warm);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 16 / 11;
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .hero-visual:hover img { transform: scale(1.03); }
+    .hero-badge {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 18px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(29, 29, 31, 0.08);
+    }
+    .hero-badge strong { display: block; font-size: 13.5px; color: var(--ink); }
+    .hero-badge span { display: block; font-size: 12px; color: var(--ink-muted); }
+
+    /* Private Visitor Upcoming Appointment Banner */
+    .my-visit-wrap { padding: 8px 0 18px; }
+    .my-visit-wrap.hidden { display: none; }
+    .my-visit-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fcf6f2 100%);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .my-visit-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .my-visit-card h3 { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+    .my-visit-card p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+    /* Compact Icon Pillars */
+    .pillars { padding: 24px 0 44px; }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .pillar-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .pillar-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+    .pillar-card h3 { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+    .pillar-card p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+
+    /* Section Header */
+    section { padding: 54px 0; }
+    .section-warm { background: var(--bg-warm); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+    .section-head p { margin: 6px 0 0; color: var(--ink-soft); font-size: 15px; max-width: 52ch; }
+
+    /* Service Menu */
+    .filter-row {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      padding-bottom: 6px;
+      margin-bottom: 22px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: none;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
+    }
+    .service-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .service-cat {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .service-card h3 { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink); }
+    .service-price {
+      flex: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #6b4332;
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 5px 11px;
+    }
+    .service-card p { margin: 6px 0 0; font-size: 14px; color: var(--ink-soft); }
+    .service-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .service-dur { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+
+    /* Signature Split */
+    .signature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .signature-photo {
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 4 / 3;
+      background: #fff;
+    }
+    .signature-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .signature-list {
+      display: grid;
+      gap: 12px;
+      margin: 22px 0 26px;
+    }
+    .sig-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .sig-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex: none;
+      margin-top: 1px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .sig-item strong { display: block; font-size: 14.5px; }
+    .sig-item span { display: block; font-size: 13px; color: var(--ink-soft); }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-warm);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-cap {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Lead Capture & Location */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    .card .sub { margin: 0 0 20px; font-size: 14.5px; color: var(--ink-soft); }
+
+    .hours-list { display: grid; gap: 8px; margin: 18px 0 22px; }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      font-size: 14px;
+    }
+    .hours-row.today {
+      background: var(--accent-soft);
+      color: #6b4332;
+      font-weight: 700;
+    }
+    .hours-row .closed-tag { color: var(--ink-muted); font-weight: 600; }
+
+    .field { display: grid; gap: 6px; margin-bottom: 13px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid rgba(29, 29, 31, 0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #fbfbfd;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(155, 101, 78, 0.12);
+      background: #ffffff;
+    }
+    .form-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #eef8f2;
+      color: #1f6b43;
+      border: 1px solid rgba(31, 107, 67, 0.2);
+    }
+    .form-msg.show { display: block; }
+
+    /* Footer */
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      padding: 36px 0 42px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .footer-meta { font-size: 13.5px; color: var(--ink-soft); }
+    .footer-meta strong { color: var(--ink); }
+    .footer-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .admin-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .admin-link:hover { border-color: var(--accent-border); color: var(--accent); }
+
+    /* Light Booking Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(246, 242, 237, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      position: relative;
+      width: min(490px, 100%);
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 26px 24px 24px;
+      box-shadow: 0 30px 80px rgba(29, 29, 31, 0.14);
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: #f3efea;
+      color: var(--ink-soft);
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .modal-card h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 600;
+      padding-right: 36px;
+    }
+    .modal-sub { margin: 0 0 18px; font-size: 14px; color: var(--ink-soft); }
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .slot-btn {
+      border: 1px solid var(--line);
+      background: #fbfbfd;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .slot-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .two-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .signature-grid, .two-col { grid-template-columns: 1fr; }
+      .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(1140px, 100% - 28px); }
+      .hero { padding: 28px 0 24px; }
+      .pillars-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .pillar-card { padding: 14px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .card { padding: 22px 18px; }
+      .two-fields { grid-template-columns: 1fr; }
+      .nav-actions .btn-secondary { display: none; }
+      section { padding: 38px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="promoBar" class="promo-bar">Walk-ins welcome daily · Complimentary plaza parking on W 120th St</div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Diamond Nail Spa home">
+        <span class="brand-gem" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/><path d="M12 21L8 9l4-6 4 6-4 12z"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong id="navName">Diamond Nail Spa</strong>
+          <span>Hawthorne · W 120th St</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#location">Hours &amp; Location</a>
+        <a href="#contact">Inquiries</a>
+      </nav>
+      <div class="nav-actions">
+        <a id="navCallBtn" href="tel:+13236969032" class="btn btn-secondary btn-sm">(323) 696-9032</a>
+        <button type="button" class="btn btn-primary btn-sm" data-open-booking>Book Now</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="todayHoursPill">Open today · 9:00 AM – 7:00 PM</span>
+          </div>
+          <h1>Effortless nails,<br><em>thoughtful care.</em></h1>
+          <p class="hero-lead" id="heroTagline">Luminous nail care and calm spa rituals on W 120th St. Signature gel manicures, organic spa pedicures, sculpted enhancements, and gentle waxing.</p>
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-primary" data-open-booking>Book an Appointment</button>
+            <a id="heroCallBtn" href="tel:+13236969032" class="btn btn-secondary">Call (323) 696-9032</a>
+            <a id="heroMapBtn" href="https://www.google.com/maps/search/?api=1&query=Diamond+Nail+Spa+2851+W+120th+St+Suite+F+Hawthorne+CA+90250" target="_blank" rel="noopener" class="btn btn-soft">Directions</a>
+          </div>
+          <div class="hero-meta">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="heroAddress">2851 W 120th St, Suite F, Hawthorne, CA 90250</span>
+            </span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="./images/hero-diamond.jpg" alt="Sunlit modern interior of Diamond Nail Spa in Hawthorne" loading="eager" />
+          <div class="hero-badge">
+            <div>
+              <strong>East Hawthorne · W 120th St</strong>
+              <span>Appointments &amp; Walk-Ins Welcome · Free Plaza Parking</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-open-booking>Reserve</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Private Visitor Upcoming Appointment (visible ONLY to the visitor who booked on this device) -->
+    <div id="myVisitWrap" class="container my-visit-wrap hidden" aria-live="polite">
+      <div class="my-visit-card">
+        <div>
+          <div class="my-visit-tag">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Private to your device · Your Upcoming Visit
+          </div>
+          <h3 id="myVisitTitle">Signature Gel Manicure</h3>
+          <p id="myVisitMeta">Scheduled at Diamond Nail Spa</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="cancelMyVisitBtn">Cancel Visit</button>
+          <button type="button" class="btn btn-primary btn-sm" data-open-booking>Book Another</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container pillars">
+      <div class="pillars-grid">
+        <div class="pillar-card reveal">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Fresh &amp; Sanitized</h3>
+          <p>Hospital-grade sterilization and single-use liners for every spa pedicure.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>Walk-Ins &amp; Bookings</h3>
+          <p>Reserve your preferred time online in seconds or stop by on W 120th St.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>Full Spa Menu</h3>
+          <p>Gel, dip powder, Gel-X, acrylic sets, organic pedicures, nail art, and waxing.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3>Easy Plaza Parking</h3>
+          <p>Convenient parking right outside Suite F with credit cards gladly accepted.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Menu -->
+    <section id="services" class="section-warm">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Service Menu</span>
+            <h2>Curated nail &amp; spa treatments</h2>
+            <p>Select any treatment to reserve your chair online. Pricing is shared clearly at check-in and tailored to length or art.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-open-booking>Reserve a Chair</button>
+        </div>
+
+        <div class="filter-row" id="categoryFilters" role="tablist" aria-label="Service categories"></div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Signature Experience -->
+    <section>
+      <div class="container signature-grid">
+        <div class="signature-photo reveal">
+          <img src="./images/signature-diamond.jpg" alt="Glossy pearl-blush gel manicure finish" loading="lazy" />
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">The Diamond Touch</span>
+          <h2 style="margin:0 0 10px;font-family:var(--font-display);font-size:clamp(32px,4vw,44px);font-weight:600;line-height:1.08;">Quiet comfort in the heart of Hawthorne</h2>
+          <p style="margin:0;color:var(--ink-soft);font-size:15.5px;">Whether you are stopping in for a crisp French manicure before the weekend or unwinding with an organic spa pedicure, every appointment is paced for clean cuticle work and lasting shine.</p>
+          <div class="signature-list">
+            <div class="sig-item">
+              <span class="sig-dot">1</span>
+              <div><strong>Thoughtful Prep</strong><span>Gentle shaping, tidy cuticle care, and smooth base application so your color stays glossy.</span></div>
+            </div>
+            <div class="sig-item">
+              <span class="sig-dot">2</span>
+              <div><strong>Modern Shades &amp; Finishes</strong><span>Sheer milky pinks, pearl chrome, velvet cat-eye, classic reds, and clean micro-French tips.</span></div>
+            </div>
+            <div class="sig-item">
+              <span class="sig-dot">3</span>
+              <div><strong>Private Online Booking</strong><span>Book from your phone in under 30 seconds — your upcoming visit stays private to your device.</span></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" data-open-booking>Book Your Visit</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="section-warm">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Lookbook</span>
+            <h2>Clean shapes &amp; luminous finishes</h2>
+          </div>
+          <button type="button" class="btn btn-secondary" data-open-booking>Request a Look</button>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item reveal"><img src="./images/french.jpg" alt="Classic micro-French manicure" loading="lazy" /><span class="gallery-cap">Micro-French</span></div>
+          <div class="gallery-item reveal"><img src="./images/chrome.jpg" alt="Glazed pearl chrome manicure" loading="lazy" /><span class="gallery-cap">Pearl Chrome</span></div>
+          <div class="gallery-item reveal"><img src="./images/milk.jpg" alt="Soft milky blush gel set" loading="lazy" /><span class="gallery-cap">Milky Blush</span></div>
+          <div class="gallery-item reveal"><img src="./images/cateye.jpg" alt="Velvet cat-eye shimmer gel nails" loading="lazy" /><span class="gallery-cap">Velvet Cat-Eye</span></div>
+          <div class="gallery-item reveal"><img src="./images/pedi.jpg" alt="Organic spa pedicure treatment" loading="lazy" /><span class="gallery-cap">Spa Pedicure</span></div>
+          <div class="gallery-item reveal"><img src="./images/red.jpg" alt="Classic glossy red manicure" loading="lazy" /><span class="gallery-cap">Classic Gloss</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hours, Location & Lead Capture -->
+    <section id="location">
+      <div class="container two-col">
+        <div class="card reveal">
+          <span class="eyebrow">Visit Us</span>
+          <h3>Hours &amp; Location</h3>
+          <p class="sub" id="locAddress">2851 W 120th St, Suite F, Hawthorne, CA 90250</p>
+          <div class="hours-list" id="hoursList"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a id="locCallBtn" href="tel:+13236969032" class="btn btn-primary">Call (323) 696-9032</a>
+            <a id="locMapBtn" href="https://www.google.com/maps/search/?api=1&query=Diamond+Nail+Spa+2851+W+120th+St+Suite+F+Hawthorne+CA+90250" target="_blank" rel="noopener" class="btn btn-secondary">Open in Google Maps</a>
+          </div>
+        </div>
+
+        <div id="contact" class="card reveal">
+          <span class="eyebrow">Direct Message</span>
+          <h3>Questions or Group Visits?</h3>
+          <p class="sub">Leave your details for bridal parties, nail art quotes, or a quick callback from our front desk.</p>
+          <form id="leadForm" novalidate>
+            <div class="field">
+              <label for="leadName">Your Name</label>
+              <input id="leadName" name="name" type="text" placeholder="Full name" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="leadPhone">Phone Number</label>
+              <input id="leadPhone" name="phone" type="tel" placeholder="(310) 555-0199" autocomplete="tel" required />
+            </div>
+            <div class="field">
+              <label for="leadInterest">What can we help with?</label>
+              <select id="leadInterest" name="interest">
+                <option value="Appointment & Pricing Question">Appointment &amp; Pricing Question</option>
+                <option value="Group or Bridal Party">Group or Bridal Party</option>
+                <option value="Custom Nail Art / Gel-X">Custom Nail Art / Gel-X</option>
+                <option value="VIP Seasonal Offers">VIP Seasonal Offers</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="leadNotes">Notes (optional)</label>
+              <textarea id="leadNotes" name="notes" rows="2" placeholder="Preferred day, number of guests, or design idea"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+            <div id="leadMsg" class="form-msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <strong id="footName">Diamond Nail Spa</strong> · <span id="footAddr">2851 W 120th St, Suite F, Hawthorne, CA 90250</span> · <a id="footPhone" href="tel:+13236969032">(323) 696-9032</a>
+      </div>
+      <div class="footer-right">
+        <a href="./admin/" class="admin-link">Owner Portal</a>
+        <button type="button" class="tc-credit">
+          <span class="tc-mark" aria-hidden="true">TOP</span>
+          <span>Website by TOP Consulting</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Light Booking Modal (Captures dropped bookings if closed mid-flow) -->
+  <div id="bookingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeBookingBtn" aria-label="Close booking">×</button>
+      <span class="eyebrow">Diamond Nail Spa · Hawthorne</span>
+      <h3 id="bookingTitle">Reserve Your Visit</h3>
+      <p class="modal-sub">Pick a treatment and time — we will hold your chair and keep your visit details private to your device.</p>
+
+      <form id="bookingForm" novalidate>
+        <div class="field">
+          <label for="bkService">Treatment</label>
+          <select id="bkService" name="serviceId" required></select>
+        </div>
+        <div class="two-fields">
+          <div class="field">
+            <label for="bkDate">Preferred Date</label>
+            <input id="bkDate" name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="bkPhone">Mobile Number</label>
+            <input id="bkPhone" name="guestPhone" type="tel" placeholder="(310) 555-0199" autocomplete="tel" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>Preferred Time</label>
+          <div class="slot-grid" id="slotGrid"></div>
+        </div>
+        <div class="field">
+          <label for="bkName">Your Name</label>
+          <input id="bkName" name="guestName" type="text" placeholder="First & last name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="bkNotes">Notes (optional)</label>
+          <input id="bkNotes" name="notes" type="text" placeholder="Soak-off needed, nail art, or tech request" />
+        </div>
+        <div id="bkError" style="display:none;color:#b8382c;font-size:13.5px;font-weight:600;margin-bottom:10px;" role="alert"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Appointment</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./assets/store.js"></script>
+  <script src="./assets/top-credit.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var S = window.DNS_STORE;
+      var activeCategory = 'All';
+      var selectedSlot = '11:00 AM';
+      var activeDraftId = null;
+      var draftDirty = false;
+      var submittedCurrentModal = false;
+
+      var SLOTS = ['9:30 AM', '11:00 AM', '12:30 PM', '2:00 PM', '3:30 PM', '5:00 PM'];
+
+      function esc(str) {
+        return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function todayISO() {
+        var d = new Date();
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var dd = String(d.getDate()).padStart(2, '0');
+        return d.getFullYear() + '-' + mm + '-' + dd;
+      }
+
+      function renderSettings() {
+        var cfg = S.getSettings();
+        document.title = cfg.name + ' · Hawthorne, CA';
+        document.getElementById('navName').textContent = cfg.name;
+        document.getElementById('footName').textContent = cfg.name;
+        document.getElementById('heroTagline').textContent = cfg.tagline;
+        document.getElementById('heroAddress').textContent = cfg.address;
+        document.getElementById('locAddress').textContent = cfg.address;
+        document.getElementById('footAddr').textContent = cfg.address;
+
+        var phoneHref = 'tel:+1' + String(cfg.phone || '').replace(/D/g, '').replace(/^1/, '');
+        ['navCallBtn', 'heroCallBtn', 'locCallBtn', 'footPhone'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.href = phoneHref;
+          el.textContent = (id === 'heroCallBtn' || id === 'locCallBtn') ? 'Call ' + cfg.phone : cfg.phone;
+        });
+
+        var promoBar = document.getElementById('promoBar');
+        if (cfg.promoEnabled && cfg.promoText) {
+          promoBar.textContent = cfg.promoText;
+          promoBar.classList.remove('hidden');
+        } else {
+          promoBar.classList.add('hidden');
+        }
+
+        var today = S.getTodayHours(cfg);
+        document.getElementById('todayHoursPill').textContent = today.open
+          ? 'Open today (' + today.day + ') · ' + today.hours
+          : 'Closed today (' + today.day + ') · Book ahead online';
+
+        var hoursList = document.getElementById('hoursList');
+        hoursList.innerHTML = cfg.hours.map(function (h) {
+          var isToday = h.day === today.day;
+          return '<div class="hours-row' + (isToday ? ' today' : '') + '">' +
+            '<span>' + esc(h.day) + (isToday ? ' · Today' : '') + '</span>' +
+            '<span class="' + (h.open ? '' : 'closed-tag') + '">' + esc(h.open ? h.hours : 'Closed') + '</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderServices() {
+        var all = S.getServices().filter(function (s) { return s.active !== false; });
+        var cats = ['All'];
+        all.forEach(function (s) {
+          if (cats.indexOf(s.category) === -1) cats.push(s.category);
+        });
+
+        var filterEl = document.getElementById('categoryFilters');
+        filterEl.innerHTML = cats.map(function (c) {
+          return '<button type="button" class="pill' + (c === activeCategory ? ' active' : '') + '" data-cat="' + esc(c) + '" role="tab" aria-selected="' + (c === activeCategory) + '">' + esc(c) + '</button>';
+        }).join('');
+
+        var filtered = activeCategory === 'All' ? all : all.filter(function (s) { return s.category === activeCategory; });
+        var grid = document.getElementById('servicesGrid');
+        grid.innerHTML = filtered.map(function (s) {
+          var priceTag = s.price && String(s.price).trim() ? esc(s.price) : esc(s.duration);
+          var durNote = s.price && String(s.price).trim() ? esc(s.duration) : 'In-salon menu';
+          return '<article class="service-card">' +
+            '<div>' +
+              '<div class="service-top">' +
+                '<div><div class="service-cat">' + esc(s.category) + '</div><h3>' + esc(s.name) + '</h3></div>' +
+                '<span class="service-price">' + priceTag + '</span>' +
+              '</div>' +
+              '<p>' + esc(s.description) + '</p>' +
+            '</div>' +
+            '<div class="service-foot">' +
+              '<span class="service-dur">' + durNote + '</span>' +
+              '<button type="button" class="btn btn-soft btn-sm" data-book-service="' + esc(s.id) + '">Book</button>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        var select = document.getElementById('bkService');
+        var prev = select.value;
+        select.innerHTML = all.map(function (s) {
+          var label = s.name + (s.price ? ' (' + s.price + ')' : ' · ' + s.duration);
+          return '<option value="' + esc(s.id) + '">' + esc(label) + '</option>';
+        }).join('');
+        if (prev) select.value = prev;
+      }
+
+      function renderMyUpcomingVisit() {
+        var wrap = document.getElementById('myVisitWrap');
+        var mine = S.getMyUpcomingAppointments();
+        if (!mine.length) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        var latest = mine[0];
+        wrap.classList.remove('hidden');
+        document.getElementById('myVisitTitle').textContent = latest.serviceName;
+        document.getElementById('myVisitMeta').textContent =
+          latest.date + ' at ' + latest.time + ' · Reserved for ' + latest.guestName + ' (' + latest.guestPhone + ')';
+        document.getElementById('cancelMyVisitBtn').dataset.aptId = latest.id;
+      }
+
+      function renderSlots() {
+        var grid = document.getElementById('slotGrid');
+        grid.innerHTML = SLOTS.map(function (slot) {
+          return '<button type="button" class="slot-btn' + (slot === selectedSlot ? ' active' : '') + '" data-slot="' + esc(slot) + '">' + esc(slot) + '</button>';
+        }).join('');
+      }
+
+      function getSelectedServiceName() {
+        var sel = document.getElementById('bkService');
+        var all = S.getServices();
+        for (var i = 0; i < all.length; i++) {
+          if (all[i].id === sel.value) return all[i].name;
+        }
+        return 'Signature Service';
+      }
+
+      function captureDroppedIfNeeded() {
+        if (submittedCurrentModal || !draftDirty) return;
+        var name = document.getElementById('bkName').value.trim();
+        var phone = document.getElementById('bkPhone').value.trim();
+        var date = document.getElementById('bkDate').value;
+        var step = phone ? 'Entered phone number' : (name ? 'Entered name' : 'Selected service & time');
+        S.upsertDroppedBooking({
+          id: activeDraftId,
+          serviceName: getSelectedServiceName(),
+          date: date,
+          time: selectedSlot,
+          guestName: name,
+          guestPhone: phone,
+          stepReached: step,
+          status: 'open'
+        });
+        S.trackEvent('dropped_booking', { service: getSelectedServiceName() });
+      }
+
+      function openBooking(serviceId) {
+        var modal = document.getElementById('bookingModal');
+        activeDraftId = 'drp_' + Date.now().toString(36);
+        draftDirty = true; // Opening booking with a service selected starts the funnel
+        submittedCurrentModal = false;
+        document.getElementById('bkError').style.display = 'none';
+        if (serviceId) document.getElementById('bkService').value = serviceId;
+        if (!document.getElementById('bkDate').value) document.getElementById('bkDate').value = todayISO();
+        modal.classList.add('open');
+        S.trackEvent('opened_booking', { service: getSelectedServiceName() });
+      }
+
+      function closeBooking() {
+        var modal = document.getElementById('bookingModal');
+        if (!modal.classList.contains('open')) return;
+        captureDroppedIfNeeded();
+        modal.classList.remove('open');
+      }
+
+      // Wire events
+      document.addEventListener('click', function (e) {
+        var openBtn = e.target.closest('[data-open-booking]');
+        if (openBtn) { openBooking(); return; }
+
+        var bookSvc = e.target.closest('[data-book-service]');
+        if (bookSvc) {
+          S.trackEvent('selected_service', { service: bookSvc.dataset.bookService });
+          openBooking(bookSvc.dataset.bookService);
+          return;
+        }
+
+        var catBtn = e.target.closest('[data-cat]');
+        if (catBtn) {
+          activeCategory = catBtn.dataset.cat;
+          S.trackEvent('viewed_menu');
+          renderServices();
+          return;
+        }
+
+        var slotBtn = e.target.closest('[data-slot]');
+        if (slotBtn) {
+          selectedSlot = slotBtn.dataset.slot;
+          draftDirty = true;
+          renderSlots();
+          return;
+        }
+      });
+
+      document.getElementById('closeBookingBtn').addEventListener('click', closeBooking);
+      document.getElementById('bookingModal').addEventListener('click', function (e) {
+        if (e.target === e.currentTarget) closeBooking();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeBooking();
+      });
+
+      ['bkService', 'bkDate', 'bkName', 'bkPhone', 'bkNotes'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('input', function () { draftDirty = true; });
+      });
+
+      window.addEventListener('pagehide', captureDroppedIfNeeded);
+
+      document.getElementById('bookingForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('bkName').value.trim();
+        var phone = document.getElementById('bkPhone').value.trim();
+        var date = document.getElementById('bkDate').value;
+        var notes = document.getElementById('bkNotes').value.trim();
+        var err = document.getElementById('bkError');
+
+        if (!date || !name || !phone) {
+          err.textContent = 'Please enter your name, mobile number, and preferred date.';
+          err.style.display = 'block';
+          return;
+        }
+        err.style.display = 'none';
+        submittedCurrentModal = true;
+        draftDirty = false;
+
+        S.createAppointment({
+          draftId: activeDraftId,
+          serviceId: document.getElementById('bkService').value,
+          serviceName: getSelectedServiceName(),
+          date: date,
+          time: selectedSlot,
+          guestName: name,
+          guestPhone: phone,
+          notes: notes
+        });
+
+        document.getElementById('bookingForm').reset();
+        document.getElementById('bookingModal').classList.remove('open');
+        renderMyUpcomingVisit();
+        document.getElementById('myVisitWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      document.getElementById('cancelMyVisitBtn').addEventListener('click', function (e) {
+        var id = e.currentTarget.dataset.aptId;
+        if (id) {
+          S.updateAppointmentStatus(id, 'cancelled');
+          renderMyUpcomingVisit();
+        }
+      });
+
+      document.getElementById('leadForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('leadName').value.trim();
+        var phone = document.getElementById('leadPhone').value.trim();
+        var interest = document.getElementById('leadInterest').value;
+        var notes = document.getElementById('leadNotes').value.trim();
+        var msg = document.getElementById('leadMsg');
+
+        if (!name || !phone) {
+          msg.textContent = 'Please share your name and phone number so we can reach you.';
+          msg.style.background = '#fdf1ef';
+          msg.style.color = '#a83226';
+          msg.classList.add('show');
+          return;
+        }
+        S.createLead({ name: name, phone: phone, interest: interest, notes: notes });
+        e.currentTarget.reset();
+        msg.textContent = 'Thank you, ' + name.split(' ')[0] + '! Our Hawthorne front desk received your note and will reach out shortly.';
+        msg.style.background = '#eef8f2';
+        msg.style.color = '#1f6b43';
+        msg.classList.add('show');
+      });
+
+      // Scroll reveal
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+
+      // Init
+      S.trackVisit('Storefront');
+      renderSettings();
+      renderServices();
+      renderSlots();
+      renderMyUpcomingVisit();
+    })();
+  </script>
+</body>
+</html>
