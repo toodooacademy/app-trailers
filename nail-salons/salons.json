@@ -838,6 +838,24 @@
         "queen-b",
         "queen-b-nails"
       ]
+    },
+    {
+      "slug": "diamond-nail-spa",
+      "name": "Diamond Nail Spa",
+      "address": "2851 W 120th St, Suite F, Hawthorne, CA 90250",
+      "city": "Hawthorne",
+      "county": "Los Angeles",
+      "lat": 33.923775,
+      "lng": -118.323278,
+      "demo_url": "https://toodooacademy.github.io/app-trailers/nail-salons/diamond-nail-spa/",
+      "thumbnail": "thumbnails/diamond-nail-spa.jpg",
+      "qr": "qr/salons/diamond-nail-spa.svg",
+      "radius_meters": 800,
+      "added_at": "2026-12-22",
+      "aliases": [
+        "diamond",
+        "diamond-nails"
+      ]
     }
   ]
 }
